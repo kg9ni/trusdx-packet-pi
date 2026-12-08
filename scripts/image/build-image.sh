@@ -312,5 +312,5 @@ echo
 echo "DONE:"
 echo "  $DIST/$XZ_NAME"
 echo "  $DIST/${XZ_NAME}.sha256"
-echo "Flash with Raspberry Pi Imager → Use custom. See docs/ernie-next-steps.md"
+echo "Flash with Raspberry Pi Imager → Use custom. See docs/SETUP-GUIDE.md"
 echo "UNTESTED on real Pi hardware until Ernie flashes and boots."
