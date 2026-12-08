@@ -37,7 +37,8 @@ Layers:
 
 1. **`scripts/select-modem.sh`** — flock; stops other packet modems before start.  
 2. **`scripts/tx-guard.sh` / admin “start digi app”** — before starting WSJT-X/fldigi/JS8Call: stop packet modem TX path (stop active modem **or** put it idle) and refuse if another digi app already holds `tx.lock`.  
-3. **LinBPQ `INTERLOCK=1` on the VARA port** (KISS port 1 has no INTERLOCK — Pi-proven).  
+3. **LinBPQ `INTERLOCK=1` on the VARA port** (KISS port 1 has no INTERLOCK — lab default).  
+
 4. **Single CAT-audio bridge** owns real USB; **rigctld** keys PTT over `/tmp/trusdx` (radio VOX off).
 
 Recommended policy when starting a digi GUI:
