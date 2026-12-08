@@ -19,7 +19,7 @@ Constraint: consume upstream as software only; no edits/PRs.
 
 OptiPlex inspection (read-only): HF QtSoundModem64 **0.0.0.76**, `ModemType1=0` = AFSK 300; details in `docs/qtsoundmodem-qttermtcp.md`. Use **`piQtSoundModem64`** on the Pi — do not copy x86-64 desk binaries.
 
-Switch: `scripts/select-modem.sh <id>` (flock + stop digi apps + stop-others). VARA port uses **`INTERLOCK=1`**; KISS port 1 does not (Pi-proven).
+Switch: `scripts/select-modem.sh <id>` (flock + stop digi apps + stop-others). VARA port uses **`INTERLOCK=1`**; KISS port 1 does not (lab default). **On-air not verified.**
 
 **Also in the TX interlock:** WSJT-X / fldigi / JS8Call-improved (on-demand via `scripts/tx-guard.sh` — **never** at boot). **QtTermTCP** is the Host/FBB terminal for all packet modems via LinBPQ (needs optional `FBBPORT` — OPEN).
 

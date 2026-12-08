@@ -3,8 +3,8 @@
 Derived shareable packaging for a generic Pi + (tr)uSDX station.
 Personal station trees (if any) stay separate and must not depend on this repo.
 
-**Local only** for now (no GitHub/Origin remote). Do **not** publish or
-upload any `.img`.
+Public git: `kg9ni/trusdx-packet-pi`. Do **not** publish or upload any
+`.img` unless asked. **RF status: dummy-load lab only; on-air not verified.**
 
 ## Goal
 

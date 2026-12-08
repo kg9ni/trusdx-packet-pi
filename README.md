@@ -11,6 +11,14 @@ operator’s identity.
 
 **Repository:** https://github.com/kg9ni/trusdx-packet-pi  
 
+## Status (read this)
+
+**Tested on a dummy load only.** A local packet (`C 1 TEST`) was heard through the
+chain with the radio into a dummy load. **On-air receive of real signals, and
+real on-air connections to other stations, have not been verified.** Do not
+treat this project as proven for on-air use until you complete your own
+receive and connect tests.
+
 ## Hardware
 
 | Item | Notes |
@@ -24,9 +32,9 @@ operator’s identity.
 
 1. **VOX OFF** on the (tr)uSDX  
 2. CAT enabled over USB  
-3. Use W5PL **default** tx-rate with `--alsa` — do **not** force `--tx-rate 4808` (sounds garbled on the reference station)  
+3. Use W5PL **default** tx-rate with `--alsa` — do **not** force `--tx-rate 4808` (sounded garbled in dummy-load lab)  
 4. PTT via **hamlib rigctld** (`-m 2028 -r /tmp/trusdx -t 4532`), not VOX  
-5. Start on-air tests at **0 W** / dummy load  
+5. First TX checks at **0 W** / dummy load only — see Status above  
 
 ## Flash and set up (short path)
 
@@ -77,8 +85,8 @@ This packaging is for amateur radio operators. Bundled upstream projects
 keep **their** licences — see `docs/THIRD_PARTY_LICENSES.md`. openNMSmodem
 is **MIT** (`LICENSE.md` on upstream `main`).
 
-## Status
+## Build / publish notes
 
 Local image builds need an unlocked sudo on the build PC. Do not upload
 `.img` files unless you intend to distribute them and have checked the
-licence doc.
+licence doc. RF capability: see **Status** at the top (dummy load only).

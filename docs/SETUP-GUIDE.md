@@ -1,5 +1,10 @@
 # Set up your portable packet station (plain language)
 
+**Status: tested on a dummy load only; on-air connections not yet verified.**
+A local packet was heard with the radio into a dummy load. Real on-air
+receive and connects have **not** been proven. Do your own RX and QSO
+tests before relying on this for on-air use.
+
 You will flash a microSD card, plug in a **(tr)uSDX** radio over USB, and
 type your own callsign and passwords. No radio licence exam material here —
 you must already have the right to transmit.
@@ -21,7 +26,8 @@ you must already have the right to transmit.
    reference station that sounded garbled. The image uses the driver
    **default** rate with `--alsa`.  
 4. PTT is keyed by **hamlib rigctld** (CAT), not VOX.  
-5. Start tests at **0 W** / dummy load until you hear clean packets.
+5. First TX checks at **0 W** / dummy load only. On-air use is a separate
+   step after you confirm receive and legal operation yourself.
 
 ## Flash the card
 

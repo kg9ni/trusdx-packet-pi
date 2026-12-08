@@ -1,10 +1,14 @@
 # CAT-audio bridge — choice for nG
 
+**Status: dummy-load lab only.** Settings below made a **local** packet
+audible with the radio into a dummy load. **On-air RX and connections are
+not verified.**
+
 **[W5PL-truSDX-Driver](https://github.com/jwheeler188/W5PL-truSDX-Driver)** (jwheeler188)
 
-## Pi-proven launch (2026-12-08)
+## Launch used in lab (2026-12-08)
 
-On the reference Pi station, end-to-end TX worked with:
+On the reference Pi station, **dummy-load** TX through the chain worked with:
 
 ```bash
 # After install into ~/modems/w5pl-trusdx/linux
@@ -13,7 +17,7 @@ On the reference Pi station, end-to-end TX worked with:
 
 | Setting | Detail |
 |---------|--------|
-| TX rate | **Default** W5PL rate (~10473). Do **not** pass `--tx-rate 4808` — lower rates sounded garbled on air. |
+| TX rate | **Default** W5PL rate (~10473). Do **not** pass `--tx-rate 4808` — lower rates sounded garbled in lab. |
 | VOX | Radio **VOX must stay OFF**. Keying is CAT via **rigctld** (`station-rigctld.service`). |
 | Flags | No `--vox`, no `-v`. Do not prefix `CAT_BRIDGE_CMD` with env vars (`start-cat-bridge.sh` uses the first word as the script path). |
 | Audio | ALSA loopback: **`trusdx_tx`** / **`trusdx_rx`** under systemd |
@@ -23,9 +27,11 @@ QtSoundModem: `PTT=HAMLIB`, `HamLibHost=127.0.0.1`, `HamLibPort=4532`, `SndRXDev
 
 See `scripts/install-cat-bridge.sh`, `config/cat-bridge.env.example`, `systemd/station-rigctld.service`.
 
-## Earlier nG note (superseded on this station)
+## Earlier nG note (superseded in this lab)
 
-Some nG write-ups cite ~4807.69 B/s / `--tx-rate 4808`. That path was tried here and **garbled TX**; the default rate is what this station uses.
+Some nG write-ups cite ~4807.69 B/s / `--tx-rate 4808`. That path was tried
+here and **garbled TX** into the dummy load; the default rate is what this
+packaging uses.
 
 ## Rejected / not default
 
