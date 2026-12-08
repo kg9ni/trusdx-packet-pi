@@ -12,7 +12,7 @@ you must already have the right to transmit.
 ## What you need
 
 1. Raspberry **Pi 3B+** (1 GB), power supply, Ethernet **or** Wi‑Fi.  
-2. microSD card (16 GB or larger).  
+2. microSD card — **8 GB or larger recommended** (4 GB may work after shrink; **2 GB will not**). See docs/image-size.md.
 3. PC with [Raspberry Pi Imager](https://www.raspberrypi.com/software/).  
 4. (tr)uSDX on **nG** firmware, USB data cable.  
 5. The shareable `.img.xz` file built on the OptiPlex (`dist/` — **not**

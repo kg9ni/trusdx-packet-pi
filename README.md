@@ -25,7 +25,7 @@ receive and connect tests.
 |------|--------|
 | Raspberry Pi **3B+** (1 GB) | 64-bit Raspberry Pi OS Lite |
 | **(tr)uSDX** (nG firmware) | USB data cable |
-| microSD 16 GB+ | Flashed with the shareable image |
+| microSD **8 GB+** (4 GB tight; 2 GB no) | See docs/image-size.md |
 | Ethernet or Wi‑Fi | For first setup |
 
 ## Radio settings (required)

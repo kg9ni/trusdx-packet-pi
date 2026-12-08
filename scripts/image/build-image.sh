@@ -292,25 +292,73 @@ fi
 sudo rm -f "$MNT/opt/shareable-station-src/config/secrets.env" \
   "$MNT/home/station/shareable-station/config/secrets.env" || true
 
-# Explicit cleanup before compress (trap also runs on EXIT)
+# Explicit cleanup before shrink/compress (trap also runs on EXIT)
 cleanup
 trap - EXIT
 LOOP=""
 MNT=""
 
+# --- shrink to near-minimum (first boot still expands via resize2fs_once) -----
+echo "Shrinking root filesystem and image to reduce download/card size ..."
+LOOP="$(sudo losetup -f --show -P "$CUSTOM_IMG")"
+trap cleanup EXIT
+resolve_parts || {
+  echo "ERROR: cannot resolve partitions for shrink"
+  exit 1
+}
+sudo e2fsck -fy "$ROOTPART"
+# Minimize ext4 (blocks); leave a little slack via -M then +32M if possible
+sudo resize2fs -M "$ROOTPART"
+# Read new filesystem block count / size
+BLOCK_SIZE="$(sudo tune2fs -l "$ROOTPART" | awk -F: '/Block size/{gsub(/ /,"",$2); print $2}')"
+BLOCK_COUNT="$(sudo tune2fs -l "$ROOTPART" | awk -F: '/Block count/{gsub(/ /,"",$2); print $2}')"
+FS_BYTES=$((BLOCK_SIZE * BLOCK_COUNT))
+# Partition 2 starts at sector 1056768 on stock Lite; keep start, shrink end.
+PART2_START=1056768
+# Add ~64 MiB slack after FS for safety, align to 1 MiB
+SLACK=$((64 * 1024 * 1024))
+ALIGN=$((1024 * 1024))
+PART2_BYTES=$(( (FS_BYTES + SLACK + ALIGN - 1) / ALIGN * ALIGN ))
+PART2_SECTORS=$((PART2_BYTES / 512))
+PART2_END=$((PART2_START + PART2_SECTORS - 1))
+echo "FS_BYTES=$FS_BYTES PART2_END_sector=$PART2_END"
+sudo parted -s "$LOOP" unit s resizepart 2 "${PART2_END}s"
+sudo partprobe "$LOOP" 2>/dev/null || sudo losetup -c "$LOOP" 2>/dev/null || true
+sleep 1
+resolve_parts || true
+sudo e2fsck -fy "$ROOTPART" || true
+# Truncate whole image to end of partition 2 (+ 1 sector cushion)
+IMG_END_BYTES=$(( (PART2_END + 1) * 512 ))
+cleanup
+trap - EXIT
+LOOP=""
+truncate -s "$IMG_END_BYTES" "$CUSTOM_IMG"
+echo "Shrunk image size: $(du -h "$CUSTOM_IMG" | awk '{print $1}') ($(stat -c%s "$CUSTOM_IMG") bytes)"
+
 echo "Compressing $CUSTOM_IMG (this can take a while) ..."
 xz -T0 -9 -k -f -c "$CUSTOM_IMG" >"$DIST/$XZ_NAME"
+# Refuse to publish a tiny/corrupt xz (incomplete compress shows up as tiny + bad)
+XZ_BYTES="$(stat -c%s "$DIST/$XZ_NAME")"
+if ! xz -t "$DIST/$XZ_NAME" 2>/dev/null; then
+  echo "ERROR: compressed image failed xz test — not writing sha256"
+  exit 1
+fi
+if [[ "$XZ_BYTES" -lt 100000000 ]]; then
+  echo "ERROR: $DIST/$XZ_NAME is only $XZ_BYTES bytes — suspiciously small; abort"
+  exit 1
+fi
 (
   cd "$DIST"
   sha256sum "$XZ_NAME" >"${XZ_NAME}.sha256"
 )
 
-# Do not leave uncompressed custom img with secrets if xz succeeded
+# Keep work copy for inspection; remove huge uncompressed only if xz OK
 rm -f "$CUSTOM_IMG"
 
 echo
 echo "DONE:"
-echo "  $DIST/$XZ_NAME"
+echo "  $DIST/$XZ_NAME ($(du -h "$DIST/$XZ_NAME" | awk '{print $1}'))"
 echo "  $DIST/${XZ_NAME}.sha256"
 echo "Flash with Raspberry Pi Imager → Use custom. See docs/SETUP-GUIDE.md"
-echo "UNTESTED on real Pi hardware until Ernie flashes and boots."
+echo "Rootfs shrinks for download; Pi OS resize2fs_once expands to the SD on first boot."
+echo "UNTESTED on real Pi hardware until flashed and booted. Dummy-load RF only so far."

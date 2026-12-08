@@ -152,5 +152,21 @@ EOF
 chmod +x "$PKG"/scripts/*.sh "$PKG"/scripts/*.py "$PKG"/admin/server.py 2>/dev/null || true
 chown -R station:station "$STATION_HOME"
 
+# Keep Raspberry Pi OS rootfs auto-expand on first boot (card size).
+# We only strip the interactive first-run wizard from cmdline; leave resize2fs_once.
+systemctl enable resize2fs_once.service 2>/dev/null || true
+
+# Drop build-time bulk after modems are compiled (image size).
+apt-get remove -y --purge \
+  build-essential cmake pkg-config \
+  libqt5serialport5-dev qtmultimedia5-dev \
+  2>/dev/null || true
+apt-get autoremove -y --purge || true
 apt-get clean
+rm -rf /var/cache/apt/archives/* /var/lib/apt/lists/* \
+  /tmp/* /var/tmp/* \
+  /home/station/src/opennmsmodem/build \
+  /home/station/src/mercury/build \
+  2>/dev/null || true
+
 echo "=== shareable chroot-setup finished (no personal secrets) ==="
