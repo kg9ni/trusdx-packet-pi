@@ -1,0 +1,36 @@
+# First-boot station identity — copy to the boot partition as station.conf
+# (Raspberry Pi OS: /boot/firmware/station.conf on the flashed card).
+# Lines are KEY=VALUE. Quotes allowed. # starts a comment.
+#
+# After a successful first boot this file is moved aside so it is not
+# re-applied. Re-run: sudo systemctl start station-firstboot.service
+
+# Linux account on the Pi (default user name is station; change password!)
+LINUX_USER=station
+LINUX_PASSWORD=change-me
+HOSTNAME=packet-pi
+
+# Amateur radio identity
+SYSOP_CALL=N0CALL
+BBS_CALL=N0CALL-5
+BBS_ALIAS=N0CALL5
+NODE_CALL=N0CALL-6
+NODE_ALIAS=N0CALL6
+LOCATOR=AA00AA
+H_ROUTE=#CITY.ST.USA.NOAM
+
+# LinBPQ web login (Safari / admin)
+BPQ_WEB_USER=sysop
+BPQ_WEB_PASSWORD=change-me-web
+
+# Wi-Fi (optional — leave blank to use Ethernet only)
+WIFI_SSID=
+WIFI_PSK=
+WIFI_COUNTRY=US
+# Optional second network (home, etc.)
+WIFI_SSID_2=
+WIFI_PSK_2=
+
+# Firewall / LinBPQ LOCALNET drafts (CIDR)
+HOTSPOT_NET=172.20.10.0/28
+HOME_NET=192.168.1.0/24

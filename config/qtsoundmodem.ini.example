@@ -1,0 +1,39 @@
+; Minimal QtSoundModem.ini for Pi AX.25 300 → LinBPQ Port 1 (:8001).
+; Copy to the piQtSoundModem64 workdir as QtSoundModem.ini.
+; Pi-proven (2026-12-08): ALSA trusdx_rx/tx + HAMLIB PTT via rigctld :4532.
+; OptiPlex HF reference: ModemType1=0 (AFSK 300), version ~0.0.0.76 x86-64.
+
+[AGWHost]
+Port=9000
+Server=0
+
+[Init]
+DispMode=1
+PTT=HAMLIB
+HamLibHost=127.0.0.1
+HamLibPort=4532
+SndRXDeviceName=trusdx_rx
+SndTXDeviceName=trusdx_tx
+SoundMode=2
+
+[KISS]
+Port=8001
+Server=1
+
+[Modem]
+ModemType1=0
+ModemType2=1
+ModemType3=1
+ModemType4=1
+DCDThreshold=19
+RXFreq1=1000
+TxDelay1=250
+TxTail1=50
+soundChannel1=1
+soundChannel2=0
+soundChannel3=0
+soundChannel4=0
+
+[Window]
+Waterfall1=0
+Waterfall2=0

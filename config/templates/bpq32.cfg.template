@@ -1,0 +1,121 @@
+; =============================================================================
+; bpq32.cfg — generated from station.conf (shareable image)
+; Do not edit by hand unless you know LinBPQ; re-run generate-station-config.
+; Proven defaults match the KG9NI-5 Pi station (timers, no KISS INTERLOCK).
+; Local BBS only — no forwarding / AX.IP / chat / classic TCPPORT.
+; =============================================================================
+
+NODECALL=__NODE_CALL__
+NODEALIAS=__NODE_ALIAS__
+LOCATOR=__LOCATOR__
+EnableM0LTEMap=0
+EnableEvents=1
+
+IDMSG:
+__NODE_CALL__ portable packet node (LinBPQ). BBS is __BBS_CALL__.
+***
+
+BTEXT:
+__NODE_CALL__ / __BBS_CALL__ portable LinBPQ — __LOCATOR__
+***
+
+INFOMSG:
+__NODE_CALL__ node / __BBS_CALL__ BBS — portable HF packet, local mail/bulletins.
+Grid __LOCATOR__. One modem at a time (QtSoundModem/Direwolf 300, mercury, opennmsmodem).
+No chat. No AX.IP. Sysop: __SYSOP_CALL__.
+***
+
+CTEXT:
+Welcome to __NODE_CALL__
+BBS is __BBS_CALL__ — type BBS
+For mercury/opennmsmodem: ATTACH 3 then C <call>
+? for commands
+***
+
+FULL_CTEXT=0
+
+; --- Timers / tables (Pi-proven) ---------------------------------------------
+OBSINIT=6
+OBSMIN=4
+NODESINTERVAL=30
+IDINTERVAL=15
+BTInterval=0
+L3TIMETOLIVE=10
+L4RETRIES=3
+L4TIMEOUT=120
+L4DELAY=10
+L4WINDOW=4
+MAXLINKS=63
+MAXNODES=128
+MAXROUTES=64
+MAXCIRCUITS=128
+MINQUAL=150
+MAXHOPS=2
+MAXRTT=60
+PACLEN=64
+TRANSDELAY=1
+T3=180
+IDLETIME=900
+AUTOSAVE=1
+BBS=1
+NODE=1
+HIDENODES=0
+ENABLE_LINKED=N
+
+PORT
+ PORTNUM=1
+ ID=HF AX25 300 KISS
+ TYPE=ASYNC
+ PROTOCOL=KISS
+ IPADDR=127.0.0.1
+ TCPPORT=8001
+ CHANNEL=A
+ KISSOPTIONS=NOPARAMS
+ QUALITY=192
+ MAXFRAME=1
+ FRACK=8000
+ RESPTIME=1500
+ RETRIES=10
+ PACLEN=64
+ TXDELAY=400
+ SLOTTIME=100
+ PERSIST=64
+ TXTAIL=30
+ MHEARD=Y
+ FULLDUP=0
+ NOKEEPALIVES=1
+ENDPORT
+
+PORT
+ PORTNUM=2
+ ID=Web and QtTermTCP
+ DRIVER=Telnet
+ CONFIG
+  LOGGING=1
+  DisconnectOnClose=1
+  HTTPPORT=8080
+  FBBPORT=8011
+  IPV4=1
+  IPV6=0
+  MAXSESSIONS=10
+  CMS=0
+  LOCALNET=__HOTSPOT_NET__
+  LOCALNET=__HOME_NET__
+  CTEXT=__NODE_CALL__ node\nBBS for __BBS_CALL__. ? for commands.
+  USER=__BPQ_WEB_USER__,__BPQ_WEB_PASSWORD__,__SYSOP_CALL__,,SYSOP
+ENDPORT
+
+PORT
+ PORTNUM=3
+ ID=HF ARQ VARA-host
+ DRIVER=VARA
+ INTERLOCK=1
+ CONFIG
+  ADDR 127.0.0.1 18300
+  BW2300
+  RETRIES=20
+  BUSYWAIT 30
+ENDPORT
+
+APPLICATION 1,BBS,,__BBS_CALL__,__BBS_ALIAS__,255
+LINMAIL

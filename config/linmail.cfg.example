@@ -1,0 +1,53 @@
+; linmail.cfg template — local BBS only (no forwarding partners).
+; Install: copy to ~/linbpq/linmail.cfg (or BPQMail.cfg) if missing, then restart LinBPQ.
+; Placeholders below match the KG9NI-5 portable seed; change for other stations.
+;
+; Prefer scripts/install-bpq-mail-seed.sh which installs config/BPQMail.cfg.seed.
+
+main :
+{
+Streams = 10;
+BBSApplNum = 1;
+BBSName = "KG9NI";
+SYSOPCall = "KG9NI";
+H-Route = "#SCWI.WI.USA.NOAM";
+AMPRDomain = "";
+EnableUI = 0;
+RefuseBulls = 0;
+OnlyKnown = 0;
+DontHoldNewUsers = 1;
+DefaultNoWINLINK = 1;
+AllowAnon = 0;
+DontNeedHomeBBS = 0;
+SMTPPort = 0;
+POP3Port = 0;
+NNTPPort = 0;
+RemoteEmail = 0;
+SendAMPRDirect = 0;
+WelcomeMsg = "Hello $I. Latest Message is $L, Last listed is $Z\r\n";
+NewUserWelcomeMsg = "Hello $I. Latest Message is $L, Last listed is $Z\r\n";
+ExpertWelcomeMsg = "\r\n";
+Prompt = "de KG9NI>\r\n";
+NewUserPrompt = "de KG9NI>\r\n";
+ExpertPrompt = "de KG9NI>\r\n";
+SignoffMsg = "73 — KG9NI-5 portable\r";
+SendWP = 0;
+MaxTXSize = 99999;
+MaxRXSize = 99999;
+};
+
+BBSForwarding :
+{
+};
+
+Housekeeping :
+{
+MaxMsgno = 60000;
+BidLifetime = 60;
+MaxAge = 60;
+LogLifetime = 7;
+MaintInterval = 24;
+SuppressMaintEmail = 1;
+GenerateTrafficReport = 0;
+SendNonDeliveryMsgs = 1;
+};

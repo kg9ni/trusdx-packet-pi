@@ -1,0 +1,21 @@
+# Local secrets only — never commit real passwords
+config/secrets.env
+
+# Per-modem local path overrides (keep *.env.example)
+config/modems/*.env
+!config/modems/*.env.example
+config/digi.env
+config/cat-bridge.env
+
+# Local runtime copies / logs
+*.log
+station-logs/
+config/bpq32.cfg.local
+kg9ni5-station-state/
+__pycache__/
+*.pyc
+
+# Ready-to-flash images (may contain baked secrets) — never commit
+dist/
+*.img
+*.img.xz

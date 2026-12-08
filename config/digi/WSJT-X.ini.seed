@@ -1,0 +1,21 @@
+[General]
+MyCall=KG9NI
+MyGrid=EN52JW
+Mode=FT8
+OpCall=
+NoOwnCall=false
+RemoveAudioFiles=false
+AcceptUDPRequests=false
+AudioInputChannel=Mono
+AudioOutputChannel=Mono
+AutoGrid=false
+CATNetworkPort=127.0.0.1:12345
+CATSerialPort=
+DataMode=@Variant(\0\0\0\x7f\0\0\0\x18\x43onfiguration::DataMode\0\0\0\0\xe\x64\x61ta_mode_USB\0)
+MyCall=KG9NI
+MyGrid=EN52JW
+Rig=FLRig FLRig
+SoundInName=trusdx_rx
+SoundOutName=trusdx_tx
+UDPServer=127.0.0.1
+UDPServerPort=2237

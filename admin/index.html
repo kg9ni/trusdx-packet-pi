@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>KG9NI-5 station</title>
+  <style>
+    :root {
+      --bg: #0f1a14;
+      --panel: #1a2a20;
+      --ink: #e8f0ea;
+      --muted: #9bb0a2;
+      --accent: #3d9b6a;
+      --warn: #c47b3a;
+      --danger: #b54a4a;
+      --line: #2c4034;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, #243d2e, var(--bg));
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 1rem;
+      padding-bottom: 2.5rem;
+    }
+    h1 { font-size: 1.35rem; margin: 0 0 0.25rem; letter-spacing: 0.02em; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
+    section {
+      background: color-mix(in srgb, var(--panel) 92%, black);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.9rem;
+      margin-bottom: 0.85rem;
+    }
+    h2 { font-size: 0.95rem; margin: 0 0 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    a.btn, button {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #243528;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    a.btn:hover, button:hover { border-color: var(--accent); }
+    button:disabled { opacity: 0.4; pointer-events: none; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #04140b; font-weight: 600; }
+    button.warn { background: var(--warn); border-color: var(--warn); color: #1a1005; }
+    button.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+    button.active-mode { outline: 2px solid var(--accent); }
+    .status { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.85rem; line-height: 1.55; }
+    label { display: flex; align-items: center; gap: 0.45rem; margin: 0.4rem 0; min-height: 40px; }
+    select {
+      background: #132017; color: var(--ink); border: 1px solid var(--line);
+      border-radius: 6px; padding: 0.45rem; font-size: 1rem;
+    }
+    .note { color: var(--muted); font-size: 0.8rem; margin-top: 0.55rem; }
+    .pill { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 999px; background: #2a4033; font-size: 0.75rem; }
+    .pill.off { background: #3a2a2a; color: #f0c0c0; }
+    .pill.on { background: #2a5038; color: #b8f0c8; }
+    .mode-banner {
+      font-size: 1.05rem; font-weight: 600; margin-bottom: 0.55rem;
+    }
+    #log {
+      white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 0.75rem;
+      color: var(--muted); max-height: 8rem; overflow: auto; margin-top: 0.5rem;
+    }
+    .busy #busyflag { display: inline; }
+    #busyflag { display: none; color: var(--warn); }
+    .packet-only[hidden], .digi-hint[hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <h1>KG9NI-5 station</h1>
+  <p class="sub">iPhone admin · one mode at a time <span id="busyflag">· working…</span></p>
+
+  <section>
+    <h2>Operating mode</h2>
+    <div class="mode-banner">Current: <span id="mode-label" class="pill">…</span></div>
+    <p class="note">Packet suite and digi apps never run together. Starting a mode cleanly stops the other (radio audio / PTT freed).</p>
+    <div class="row">
+      <button type="button" class="primary" id="mode-packet">Packet suite</button>
+      <button type="button" data-mode-digi="wsjtx">WSJT-X only</button>
+      <button type="button" data-mode-digi="fldigi">fldigi only</button>
+      <button type="button" data-mode-digi="js8call">JS8Call only</button>
+    </div>
+    <label><input type="checkbox" id="with-flrig" checked /> With flrig when starting a digi mode</label>
+    <div class="row" style="margin-top:0.5rem">
+      <button type="button" id="btn-novnc">Open noVNC</button>
+      <button type="button" class="danger" id="btn-idle">Stop all radio apps</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Status</h2>
+    <div class="status" id="status">Loading…</div>
+    <div class="row" style="margin-top:0.6rem">
+      <button type="button" id="btn-refresh">Refresh</button>
+    </div>
+  </section>
+
+  <section class="packet-only" id="sec-bpq">
+    <h2>LinBPQ — connect, mail, config</h2>
+    <div class="row">
+      <a class="btn" id="link-home" href="#" target="_blank" rel="noopener">Home</a>
+      <a class="btn" id="link-term" href="#" target="_blank" rel="noopener">Terminal / connect</a>
+      <a class="btn" id="link-mail" href="#" target="_blank" rel="noopener">Read / write mail</a>
+      <a class="btn" id="link-cfg" href="#" target="_blank" rel="noopener">Edit config</a>
+    </div>
+    <p class="note">Only while Packet suite is active. Same login as this panel.</p>
+  </section>
+
+  <section class="packet-only" id="sec-autostart">
+    <h2>Autostart after reboot (packet suite)</h2>
+    <label><input type="checkbox" id="as-bridge" /> CAT-audio bridge</label>
+    <label><input type="checkbox" id="as-linbpq" /> LinBPQ</label>
+    <label>
+      Default packet modem
+      <select id="as-modem">
+        <option value="none">none</option>
+        <option value="qtsoundmodem">qtsoundmodem</option>
+        <option value="direwolf">direwolf</option>
+        <option value="mercury">mercury</option>
+        <option value="opennmsmodem">opennmsmodem</option>
+      </select>
+    </label>
+    <div class="row">
+      <button type="button" class="primary" id="btn-as-save">Save autostart</button>
+    </div>
+    <p class="note">Boot always means packet suite when enabled. Digi modes never autostart.</p>
+  </section>
+
+  <section class="packet-only" id="sec-modem">
+    <h2>Packet modem (inside packet suite)</h2>
+    <div class="row">
+      <button type="button" data-modem="stop">Stop modem</button>
+      <button type="button" class="primary" data-modem="qtsoundmodem">qtsoundmodem</button>
+      <button type="button" data-modem="direwolf">direwolf</button>
+      <button type="button" data-modem="mercury">mercury</button>
+      <button type="button" data-modem="opennmsmodem">opennmsmodem</button>
+    </div>
+    <p class="note">One packet modem at a time. All stay installed and selectable.</p>
+  </section>
+
+  <section class="packet-only" id="sec-qtterm">
+    <h2>QtTermTCP (packet suite only)</h2>
+    <div class="row">
+      <button type="button" id="btn-qtterm-start">Start QtTermTCP</button>
+      <button type="button" class="warn" id="btn-qtterm-stop">Stop QtTermTCP</button>
+    </div>
+    <p class="note">Connect to <code>127.0.0.1:8011</code> inside the app (view with noVNC).</p>
+  </section>
+
+  <section>
+    <h2>Hang recovery</h2>
+    <div class="row">
+      <button type="button" id="btn-restart">Back to packet suite</button>
+      <button type="button" class="danger" id="btn-panic">Panic → idle</button>
+    </div>
+    <div id="log"></div>
+  </section>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const logEl = $("log");
+    let lastStatus = {};
+
+    function hostBase() {
+      return window.location.protocol + "//" + window.location.hostname;
+    }
+    function bpqUrl(path) {
+      return hostBase() + ":8080" + (path || "/");
+    }
+    function novncUrl() {
+      return hostBase() + ":6080/vnc.html";
+    }
+    function setBusy(on) {
+      document.body.classList.toggle("busy", !!on);
+    }
+    function log(msg) {
+      logEl.textContent = (msg || "").slice(0, 4000);
+    }
+    function pill(text, on) {
+      const cls = on === false ? "pill off" : on === true ? "pill on" : "pill";
+      return `<span class="${cls}">${text}</span>`;
+    }
+    function isDigi(mode) {
+      return String(mode || "").startsWith("digi:");
+    }
+    function isPacket(mode) {
+      return mode === "packet" || mode === "unknown";
+    }
+
+    async function api(path, opts) {
+      setBusy(true);
+      try {
+        const r = await fetch(path, {
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json", ...(opts && opts.headers || {}) },
+          ...opts,
+        });
+        if (r.status === 401) {
+          log("Login required — use LinBPQ web username/password (kg9ni).");
+          throw new Error("unauthorized");
+        }
+        const j = await r.json();
+        if (j.output) log(j.output);
+        if (j.status) renderStatus(j.status);
+        else if (path.includes("status")) renderStatus(j);
+        if (j.ok === false) log((j.error || j.output || "failed") + "");
+        return j;
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    function setPacketSections(show) {
+      document.querySelectorAll(".packet-only").forEach((el) => {
+        el.hidden = !show;
+      });
+    }
+
+    function renderStatus(s) {
+      lastStatus = s || {};
+      const mode = s.operating_mode || "unknown";
+      const modem = s.active_modem || "none";
+      const digi = s.active_digi || "none";
+      const holder = s.tx_holder || "none";
+
+      $("mode-label").textContent = mode;
+      $("mode-label").className = "pill " + (isDigi(mode) ? "off" : mode === "packet" ? "on" : "");
+
+      $("mode-packet").classList.toggle("active-mode", mode === "packet");
+      document.querySelectorAll("[data-mode-digi]").forEach((btn) => {
+        btn.classList.toggle("active-mode", mode === "digi:" + btn.getAttribute("data-mode-digi"));
+      });
+
+      setPacketSections(isPacket(mode));
+
+      $("status").innerHTML = [
+        `mode: ${pill(mode, mode === "packet")}`,
+        `bridge: ${pill(s.bridge_active || "?", s.bridge_active === "active")} autostart ${s.bridge_enabled || "?"}`,
+        `linbpq: ${pill(s.linbpq_active || "?", s.linbpq_active === "active" || s.linbpq_proc === "yes")} proc ${s.linbpq_proc || "?"}`,
+        `modem: ${pill(modem, modem !== "none")} default ${s.default_modem || "none"}`,
+        `digi: ${pill(digi === "none" ? "none" : digi, digi !== "none")}`,
+        `tx lock: ${pill(holder === "none" ? "free" : holder, holder === "none")}`,
+        `noVNC: ${pill(s.novnc || "?", s.novnc === "yes")}`,
+      ].join("<br>");
+
+      $("as-bridge").checked = s.bridge_enabled === "enabled";
+      $("as-linbpq").checked = s.linbpq_enabled === "enabled";
+      const dm = s.default_modem || "none";
+      $("as-modem").value = ["none","qtsoundmodem","direwolf","mercury","opennmsmodem"].includes(dm) ? dm : "none";
+    }
+
+    function wireBpqLinks() {
+      $("link-home").href = bpqUrl("/");
+      $("link-term").href = bpqUrl("/");
+      $("link-mail").href = bpqUrl("/WebMail/");
+      $("link-cfg").href = bpqUrl("/EditConfig.html");
+    }
+
+    $("btn-refresh").onclick = () => api("/api/status");
+    $("mode-packet").onclick = () => {
+      if (confirm("Switch to Packet suite? This stops any digi app first.")) {
+        api("/api/mode", { method: "POST", body: JSON.stringify({ mode: "packet" }) });
+      }
+    };
+    document.querySelectorAll("[data-mode-digi]").forEach((btn) => {
+      btn.onclick = () => {
+        const app = btn.getAttribute("data-mode-digi");
+        if (confirm("Switch to " + app + " only? This stops LinBPQ, packet modems, and QtTermTCP first.")) {
+          api("/api/mode", {
+            method: "POST",
+            body: JSON.stringify({ mode: "digi:" + app, with_flrig: $("with-flrig").checked }),
+          });
+        }
+      };
+    });
+    $("btn-idle").onclick = () => {
+      if (confirm("Stop all radio apps (packet + digi)?")) {
+        api("/api/mode", { method: "POST", body: JSON.stringify({ mode: "idle" }) });
+      }
+    };
+    $("btn-as-save").onclick = async () => {
+      await api("/api/autostart", { method: "POST", body: JSON.stringify({ target: "bridge", value: $("as-bridge").checked ? "on" : "off" }) });
+      await api("/api/autostart", { method: "POST", body: JSON.stringify({ target: "linbpq", value: $("as-linbpq").checked ? "on" : "off" }) });
+      await api("/api/autostart", { method: "POST", body: JSON.stringify({ target: "modem", value: $("as-modem").value }) });
+      await api("/api/status");
+    };
+    document.querySelectorAll("[data-modem]").forEach((btn) => {
+      btn.onclick = () => api("/api/modem", { method: "POST", body: JSON.stringify({ id: btn.getAttribute("data-modem") }) });
+    });
+    $("btn-qtterm-start").onclick = () => api("/api/qttermtcp/start", { method: "POST", body: "{}" });
+    $("btn-qtterm-stop").onclick = () => api("/api/qttermtcp/stop", { method: "POST", body: "{}" });
+    $("btn-novnc").onclick = async () => {
+      await api("/api/novnc/start", { method: "POST", body: "{}" });
+      window.open(novncUrl(), "_blank", "noopener");
+    };
+    $("btn-restart").onclick = () => {
+      if (confirm("Return to Packet suite (bridge + LinBPQ + default modem)?")) {
+        api("/api/restart", { method: "POST", body: "{}" });
+      }
+    };
+    $("btn-panic").onclick = () => {
+      if (confirm("Panic: stop packet suite and digi now?")) {
+        api("/api/panic", { method: "POST", body: "{}" });
+      }
+    };
+
+    wireBpqLinks();
+    api("/api/status").catch(() => {
+      $("status").textContent = "Could not load status. Sign in when Safari prompts.";
+    });
+  </script>
+</body>
+</html>

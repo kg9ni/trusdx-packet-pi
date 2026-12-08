@@ -1,0 +1,48 @@
+; Generated linmail.cfg / BPQMail.cfg — local BBS only (no forwarding).
+main :
+{
+Streams = 10;
+BBSApplNum = 1;
+BBSName = "__SYSOP_CALL__";
+SYSOPCall = "__SYSOP_CALL__";
+H-Route = "__H_ROUTE__";
+AMPRDomain = "";
+EnableUI = 0;
+RefuseBulls = 0;
+OnlyKnown = 0;
+DontHoldNewUsers = 1;
+DefaultNoWINLINK = 1;
+AllowAnon = 0;
+DontNeedHomeBBS = 0;
+SMTPPort = 0;
+POP3Port = 0;
+NNTPPort = 0;
+RemoteEmail = 0;
+SendAMPRDirect = 0;
+WelcomeMsg = "Hello $I. Latest Message is $L, Last listed is $Z\r\n";
+NewUserWelcomeMsg = "Hello $I. Latest Message is $L, Last listed is $Z\r\n";
+ExpertWelcomeMsg = "\r\n";
+Prompt = "de __SYSOP_CALL__>\r\n";
+NewUserPrompt = "de __SYSOP_CALL__>\r\n";
+ExpertPrompt = "de __SYSOP_CALL__>\r\n";
+SignoffMsg = "73 — __BBS_CALL__\r";
+SendWP = 0;
+MaxTXSize = 99999;
+MaxRXSize = 99999;
+};
+
+BBSForwarding :
+{
+};
+
+Housekeeping :
+{
+MaxMsgno = 60000;
+BidLifetime = 60;
+MaxAge = 60;
+LogLifetime = 7;
+MaintInterval = 24;
+SuppressMaintEmail = 1;
+GenerateTrafficReport = 0;
+SendNonDeliveryMsgs = 1;
+};

@@ -1,0 +1,15 @@
+# Optional helper until first-boot completes. Stops being useful after MARKER exists.
+[Unit]
+Description=Shareable station first-boot web form (:9091)
+After=network.target
+ConditionPathExists=!/var/lib/shareable-station/firstboot-done
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/python3 /home/station/shareable-station/scripts/station-config-web.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

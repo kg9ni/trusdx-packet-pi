@@ -1,0 +1,14 @@
+# Runs once (or until station.conf is present) to personalize the shareable image.
+[Unit]
+Description=Shareable station first-boot configurator
+After=network-online.target NetworkManager.service
+Wants=network-online.target
+ConditionPathExists=!/var/lib/shareable-station/firstboot-done
+
+[Service]
+Type=oneshot
+ExecStart=/home/station/shareable-station/scripts/firstboot-apply-station.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+# Optional systemd unit — edit User= and paths before enabling.
+# Starts after Direwolf. NOT TESTED on Ernie's Pi.
+[Unit]
+Description=LinBPQ node/BBS for KG9NI-5 / KG9NI-6
+After=network.target direwolf.service
+Requires=direwolf.service
+
+[Service]
+Type=simple
+User=CHANGE_ME_USERNAME
+WorkingDirectory=/home/CHANGE_ME_USERNAME/linbpq
+# bpq32.cfg should contain LINMAIL and must NOT enable TCPPORT/AXIP/LINCHAT
+ExecStart=/home/CHANGE_ME_USERNAME/linbpq/linbpq
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

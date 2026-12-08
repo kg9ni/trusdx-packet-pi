@@ -1,0 +1,17 @@
+# Optional systemd unit — edit User= and paths before enabling.
+# NOT TESTED on Ernie's Pi.
+[Unit]
+Description=Direwolf soft TNC for KG9NI packet station
+After=network.target sound.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=CHANGE_ME_USERNAME
+WorkingDirectory=/home/CHANGE_ME_USERNAME
+ExecStart=/usr/local/bin/direwolf -c /home/CHANGE_ME_USERNAME/direwolf.conf -t 0
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

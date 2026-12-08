@@ -1,0 +1,18 @@
+# CAT-audio bridge — W5PL-truSDX-Driver (default tx-rate; --alsa under systemd).
+# Toggle via set-autostart.sh / admin. Pi-proven 2026-12-08.
+[Unit]
+Description=KG9NI-5 CAT-audio bridge (W5PL nG)
+After=network.target sound.target
+Before=kg9ni5-rigctld.service kg9ni5-linbpq.service kg9ni5-default-modem.service
+
+[Service]
+Type=simple
+User=kg9ni
+EnvironmentFile=-/home/kg9ni/kg9ni-5-rpi-linbpq-station/config/cat-bridge.env
+EnvironmentFile=-/home/kg9ni/kg9ni-5-rpi-linbpq-station/config/secrets.env
+ExecStart=/home/kg9ni/kg9ni-5-rpi-linbpq-station/scripts/start-cat-bridge.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

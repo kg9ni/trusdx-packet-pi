@@ -1,0 +1,18 @@
+# LinBPQ — may autostart (toggle via set-autostart.sh / admin).
+# Does NOT start digi GUIs. Prefer After=cat-bridge; modem is optional/separate.
+# NOT TESTED on Ernie's Pi.
+[Unit]
+Description=KG9NI-5 LinBPQ (BBS KG9NI-5 / node KG9NI-6)
+After=network.target kg9ni5-cat-bridge.service
+Wants=kg9ni5-cat-bridge.service
+
+[Service]
+Type=simple
+User=kg9ni
+WorkingDirectory=/home/kg9ni/linbpq
+ExecStart=/home/kg9ni/linbpq/linbpq
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

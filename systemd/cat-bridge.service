@@ -1,0 +1,16 @@
+# Optional — edit User= and ExecStart= to the real CAT-audio bridge command.
+# NOT TESTED. Must own the (tr)uSDX USB serial before any modem starts.
+[Unit]
+Description=CAT-audio bridge for (tr)uSDX stream
+After=network.target
+
+[Service]
+Type=simple
+User=CHANGE_ME_USERNAME
+Environment=CAT_BRIDGE_CMD=
+ExecStart=/bin/bash -c 'exec $$CAT_BRIDGE_CMD'
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

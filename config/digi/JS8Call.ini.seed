@@ -1,0 +1,21 @@
+[General]
+MyCall=KG9NI
+MyGrid=EN52JW
+OpCall=
+AudioInputChannel=Mono
+AudioOutputChannel=Mono
+AutoGrid=false
+CATNetworkPort=127.0.0.1:12345
+CATSerialPort=
+MyCall=KG9NI
+MyGrid=EN52JW
+Rig=FLRig FLRig
+SoundInName=trusdx_rx
+SoundOutName=trusdx_tx
+SoundInId=
+SoundOutId=
+TCPEnabled=false
+UDPEnabled=false
+UDPServer=127.0.0.1
+UDPServerPort=2233
+PTTport=127.0.0.1:12345

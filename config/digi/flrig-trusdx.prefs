@@ -1,0 +1,23 @@
+; FLTK preferences file format 1.0
+; vendor: w1hkj.com
+; application: flrig
+; Pi seed for (tr)uSDX via W5PL virtual CAT /tmp/trusdx (TS-480-style)
+
+[.]
+
+xcvr_name:TS-480
+xcvr_serial_port:/tmp/trusdx
+serial_baudrate:5
+serial_stopbits:1
+serial_retries:2
+serial_timeout:50
+serloop_timing:500
+ptt_via_cat:1
+ptt_via_rts:0
+ptt_via_dtr:0
+xmlport:12345
+xmlrig_port:12345
+xmlrig_addr:127.0.0.1
+use_tcpip:0
+poll_ptt:1
+use_rig_data:1

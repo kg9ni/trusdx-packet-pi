@@ -1,0 +1,55 @@
+# Example Direwolf config — KG9NI-5 / KG9NI-6 with (tr)uSDX CAT stream
+# NOT TESTED on Ernie's Pi or radio.
+#
+# Radio path: USB CAT stream → CAT-audio bridge → this file → LinBPQ KISS :8001
+# Bands: 80/40/30/20m, one manually tuned frequency at a time (no scanning).
+# PTT: prefer CAT through the bridge; VOX only if CAT PTT is impossible.
+#
+# See docs/research-notes.md and docs/open-questions.md.
+
+# OPEN: virtual audio device name created by the CAT-audio bridge.
+# After the bridge is running: aplay -l && arecord -l
+ADEVICE plughw:Loopback,0,0
+
+ACHANNELS 1
+
+MYCALL KG9NI-6
+
+# ---------------------------------------------------------------------------
+# Modem — stock HF recommendation (Ernie has not chosen yet; still an OPEN Q)
+#
+# Sources (not a guarantee for this station):
+#   - IARU Region 1 HF Manager's Handbook: packet on HF max 300 baud, 200 Hz
+#     shift recommended (Noordwijkerhout 1987 citations in that handbook).
+#   - Direwolf User Guide: below ~28 MHz use MODEM 300 (AFSK; default tones
+#     1600/1800 Hz); mistuning helpers like 7@30 /4 are optional and use more CPU.
+#
+# Uncertain for KG9NI-5: whether neighbors use different HF tone pairs, whether
+# Pi 3B+ + CAT-stream 8-bit audio wants the multi-demodulator form, and the
+# exact dial frequency/USB-LSB per band. Confirm with Ernie before locking in.
+# ---------------------------------------------------------------------------
+MODEM 300
+
+# Optional HF mistune-tolerant form (more CPU — untested on Pi 3B+ 1 GB):
+# MODEM 300 1600:1800 7@30 /4
+
+# ---------------------------------------------------------------------------
+# PTT — CAT first; VOX only if CAT is unavailable (Ernie).
+# Exact device/model/baud still OPEN until bridge + firmware are fixed.
+# ---------------------------------------------------------------------------
+
+# A) Preferred: hamlib → virtual CAT / rigctld that talks to the bridge:
+# PTT RIG 2 localhost:4532
+
+# B) Preferred alternate: Direwolf hamlib directly on bridge virtual serial
+#    (only if Direwolf was built with hamlib — check startup banner):
+# PTT RIG 2028 /tmp/trusdx_cat 115200
+
+# C) Last resort only — if CAT PTT cannot be made to work:
+# PTT VOX 50
+
+# Do NOT use Digirig/CM108 PTT for this CAT-stream design.
+# Do NOT point PTT at the radio's real /dev/ttyUSB* while the bridge owns it.
+
+AGWPORT 8000
+KISSPORT 8001
