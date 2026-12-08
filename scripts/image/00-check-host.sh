@@ -76,30 +76,19 @@ if [[ "$avail_gb" -lt 20 ]]; then
   ok=0
 fi
 
+# Shareable image: identity comes from first-boot station.conf — secrets.env not required.
 if [[ -f "$ROOT/config/secrets.env" ]]; then
-  # shellcheck source=../lib/load-secrets.sh
-  source "$ROOT/scripts/lib/load-secrets.sh"
-  # Subshell: verify load without polluting this check's environment with secrets
-  if (
-    set -euo pipefail
-    load_secrets "$ROOT/config/secrets.env"
-    [[ -n "${BPQ_WEB_PASSWORD:-}" && -n "${HOTSPOT_SSID:-}" && -n "${HOTSPOT_PASSWORD:-}" && -n "${HOME_WIFI_PASSWORD:-}" ]]
-  ); then
-    echo "OK  config/secrets.env present and loads cleanly (values not shown; git-ignored)"
-  else
-    echo "BAD  config/secrets.env present but failed to load or missing required keys"
-    echo "     Quote every value, e.g. HOTSPOT_SSID=\"phone hotspot\""
-    ok=0
-  fi
+  echo "NOTE  config/secrets.env exists but is NOT used by the shareable image build"
 else
-  echo "MISSING config/secrets.env — copy from secrets.env.example and fill passwords"
-  ok=0
+  echo "OK  no config/secrets.env (correct for shareable build)"
 fi
 
 if sudo -n true 2>/dev/null; then
-  echo "OK  passwordless sudo available"
+  echo "OK  sudo available in this terminal (recent sudo -v or passwordless)"
 else
-  echo "BLOCKED  sudo needs a password / TTY — image mount/chroot cannot run unattended"
+  echo "BLOCKED  sudo needs your password in this terminal first:"
+  echo "         run:  sudo -v"
+  echo "         then re-run this check"
   ok=0
 fi
 
