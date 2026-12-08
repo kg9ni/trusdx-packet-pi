@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Apply /boot/firmware/station.conf (or /boot/station.conf) once on the Pi.
-# Shareable image only — not used by Ernie’s personal KG9NI package.
+# Shareable image only — not used by a personal station package.
 set -euo pipefail
 
 ROOT="${STATION_ROOT:-/home/station/shareable-station}"
@@ -98,10 +98,10 @@ fi
 
 # Ensure packet units know about rigctld ordering; restart suite
 systemctl daemon-reload || true
-systemctl restart kg9ni5-cat-bridge.service 2>/dev/null || true
-systemctl restart kg9ni5-rigctld.service 2>/dev/null || true
-systemctl restart kg9ni5-linbpq.service 2>/dev/null || true
-systemctl restart kg9ni5-default-modem.service 2>/dev/null || true
+systemctl restart station-cat-bridge.service 2>/dev/null || true
+systemctl restart station-rigctld.service 2>/dev/null || true
+systemctl restart station-linbpq.service 2>/dev/null || true
+systemctl restart station-default-modem.service 2>/dev/null || true
 
 # Retire boot conf so secrets are not left on the FAT partition
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"

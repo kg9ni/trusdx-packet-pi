@@ -2,14 +2,14 @@
 # Starts after the W5PL CAT-audio bridge creates the virtual serial.
 # Pi-proven 2026-12-08: -m 2028, -r /tmp/trusdx, -t 4532; radio VOX must stay OFF.
 [Unit]
-Description=KG9NI-5 hamlib rigctld (CAT PTT for (tr)uSDX)
-After=kg9ni5-cat-bridge.service
-Requires=kg9ni5-cat-bridge.service
-Before=kg9ni5-default-modem.service kg9ni5-linbpq.service
+Description=Packet hamlib rigctld (CAT PTT for (tr)uSDX)
+After=station-cat-bridge.service
+Requires=station-cat-bridge.service
+Before=station-default-modem.service station-linbpq.service
 
 [Service]
 Type=simple
-User=kg9ni
+User=station
 ExecStartPre=/bin/sleep 20
 ExecStart=/usr/bin/rigctld -m 2028 -r /tmp/trusdx -s 57600 -t 4532
 Restart=on-failure

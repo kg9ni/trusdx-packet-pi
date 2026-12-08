@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
-# Fix a flashed KG9NI-5 SD card from the OptiPlex (no re-flash).
+# Fix a flashed shareable SD card from the OptiPlex (no re-flash).
 #
-# Diagnosed from the built image dist/kg9ni5-pi3b-lite-20261208T160237Z:
+# Diagnosed from the built image dist/station-pi3b-lite-20261208T160237Z:
 #   1) cmdline still has init=.../firstboot — can stall before NetworkManager
 #   2) no Wi-Fi country (US) — rfkill/regulatory can block association
 #   3) userconfig.service still enabled (expects Imager wizard)
 #   4) autoconnect-retries not set to forever (image predated that fix)
 #
 # Usage (Ernie — card in USB reader on OptiPlex):
-#   cd ~/projects/kg9ni-5-rpi-linbpq-station
+#   cd ~/projects/station-5-rpi-linbpq-station
 #   sudo bash scripts/image/fix-sd-wifi-boot.sh
 #   # or: sudo bash scripts/image/fix-sd-wifi-boot.sh /dev/sdX
 #
-# Then eject the card, boot the Pi, wait ~2 minutes, check router for kg9ni-5.
+# Then eject the card, boot the Pi, wait ~2 minutes, check router for station-5.
 set -euo pipefail
 
 COUNTRY="${WIFI_COUNTRY:-US}"
-ROOT_MNT="${ROOT_MNT:-/mnt/kg9ni5-sd-root}"
-BOOT_MNT="${BOOT_MNT:-/mnt/kg9ni5-sd-boot}"
+ROOT_MNT="${ROOT_MNT:-/mnt/station-sd-root}"
+BOOT_MNT="${BOOT_MNT:-/mnt/station-sd-boot}"
 
 need_sudo() {
   if [[ "$(id -u)" -ne 0 ]]; then
@@ -100,7 +100,7 @@ if [[ ! -f "$CMDLINE" ]]; then
   echo "ERROR: $CMDLINE missing"
   exit 1
 fi
-cp -a "$CMDLINE" "$CMDLINE.bak-kg9ni"
+cp -a "$CMDLINE" "$CMDLINE.bak-station"
 # Drop firstboot init override; ensure quiet removed so ACT/serial show more if needed
 sed -i \
   -e 's| init=/usr/lib/raspberrypi-sys-mods/firstboot||g' \
@@ -128,11 +128,11 @@ EOF
 chmod 600 "$ROOT_MNT/etc/wpa_supplicant/wpa_supplicant.conf"
 
 mkdir -p "$ROOT_MNT/etc/NetworkManager/conf.d"
-cat >"$ROOT_MNT/etc/NetworkManager/conf.d/90-kg9ni-wifi-country.conf" <<EOF
+cat >"$ROOT_MNT/etc/NetworkManager/conf.d/90-station-wifi-country.conf" <<EOF
 [device]
 wifi.country=${COUNTRY}
 EOF
-cat >"$ROOT_MNT/etc/NetworkManager/conf.d/90-kg9ni-wifi-retries.conf" <<'EOF'
+cat >"$ROOT_MNT/etc/NetworkManager/conf.d/90-station-wifi-retries.conf" <<'EOF'
 [main]
 autoconnect-retries-default=0
 EOF
@@ -169,7 +169,7 @@ mkdir -p "$ROOT_MNT/etc/default"
 echo "REGDOMAIN=${COUNTRY}" >"$ROOT_MNT/etc/default/crda"
 
 echo
-echo "=== 3) Disable Imager userconfig wizard; keep kg9ni login ==="
+echo "=== 3) Disable Imager userconfig wizard; keep station login ==="
 mkdir -p "$ROOT_MNT/etc/systemd/system"
 # Mask/disable userconfig so it does not sit on tty8
 if [[ -L "$ROOT_MNT/etc/systemd/system/multi-user.target.wants/userconfig.service" ]] || \
@@ -191,12 +191,12 @@ if [[ ! -s "$ROOT_MNT/etc/machine-id" ]]; then
 fi
 
 # Hostname reminder
-echo kg9ni-5 >"$ROOT_MNT/etc/hostname"
+echo station-5 >"$ROOT_MNT/etc/hostname"
 
 echo
 echo "=== 4) Quick sanity ==="
 echo -n "hostname: "; cat "$ROOT_MNT/etc/hostname"
-echo -n "kg9ni user: "; grep '^kg9ni:' "$ROOT_MNT/etc/passwd" || echo MISSING
+echo -n "station user: "; grep '^station:' "$ROOT_MNT/etc/passwd" || echo MISSING
 echo -n "NM hotspot ssid: "; grep '^ssid=' "$CONN_DIR/ernie-iphone-hotspot.nmconnection" 2>/dev/null || echo missing
 echo -n "NM home ssid: "; grep '^ssid=' "$CONN_DIR/home-netgear84.nmconnection" 2>/dev/null || echo missing
 echo "wpa country file:"; cat "$ROOT_MNT/etc/wpa_supplicant/wpa_supplicant.conf"
@@ -206,10 +206,10 @@ cleanup
 trap - EXIT
 echo
 echo "DONE. Safely eject the SD card, put it in the Pi, power on."
-echo "Wait 2–3 minutes. On the OptiPlex or phone, look for host kg9ni-5 / kg9ni-5.local"
-echo "or a new DHCP lease on NETGEAR84. Then:"
-echo "  ssh kg9ni@kg9ni-5.local"
-echo "  password: kg9ni"
+echo "Wait 2–3 minutes. On the OptiPlex or phone, look for host station-5 / station-5.local"
+echo "or a new DHCP lease on home wifi. Then:"
+echo "  ssh station@station-5.local"
+echo "  password: station"
 echo
 echo "If still dark: plug HDMI once and see if it is waiting on a console message;"
 echo "or re-run this script after confirming the disk with lsblk."

@@ -1,9 +1,7 @@
 # Shareable Pi station image — plan
 
-**Separate project** from Ernie’s personal KG9NI-5 package  
-(`~/projects/kg9ni-5-rpi-linbpq-station`). This tree may copy ideas and
-Pi-proven defaults; it must **not** change that package, and Ernie’s
-station must **not** depend on this one.
+Derived shareable packaging for a generic Pi + (tr)uSDX station.
+Personal station trees (if any) stay separate and must not depend on this repo.
 
 **Local only** for now (no GitHub/Origin remote). Do **not** publish or
 upload any `.img`.
@@ -34,12 +32,12 @@ grid, Wi‑Fi, hostname, and Linux password.
 3. **Templates** use `__PLACEHOLDER__` tokens; a generator writes
    `bpq32.cfg`, `linmail.cfg` / `BPQMail.cfg`, secrets, hostname, user
    password, Wi‑Fi NM profiles, then restarts units.
-4. **Licenses:** ship GPL-friendly binaries only with notices + source
-   pointers; anything unclear downloads/builds on first configured boot.
+4. **Licenses:** ship GPL-friendly binaries with notices + source pointers.
+   **openNMSmodem** is **MIT** (`LICENSE.md` on upstream `main` — verified
+   2026-12-08); build it in chroot like mercury and ship that notice file.
 
 ## Out of scope
 
-- Changing Ernie’s live Pi or his KG9NI package values  
 - Publishing/uploading the image  
 - Creating remotes or PRs until he asks  
 
@@ -55,7 +53,7 @@ grid, Wi‑Fi, hostname, and Linux password.
 | F | Host tests: config generation, `bash -n`, license doc |
 | G | Image build when Ernie unlocks OptiPlex `sudo` (agent cannot) |
 
-## Needs Ernie’s Pi to validate later
+## Needs a real Pi to validate later
 
-Numbered checklist in `docs/ernie-shareable-validation.md` (written with
+Numbered checklist in `docs/pi-validation.md` (written with
 the build).

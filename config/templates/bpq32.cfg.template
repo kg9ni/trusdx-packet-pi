@@ -1,7 +1,7 @@
 ; =============================================================================
 ; bpq32.cfg — generated from station.conf (shareable image)
 ; Do not edit by hand unless you know LinBPQ; re-run generate-station-config.
-; Proven defaults match the KG9NI-5 Pi station (timers, no KISS INTERLOCK).
+; Proven defaults match the reference Pi station (timers, no KISS INTERLOCK).
 ; Local BBS only — no forwarding / AX.IP / chat / classic TCPPORT.
 ; =============================================================================
 

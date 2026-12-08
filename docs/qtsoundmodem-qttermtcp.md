@@ -11,8 +11,8 @@ It is **QtSoundModem** — G8BPQ’s Qt port of **UZ7HO SoundModem**:
 | Item | OptiPlex fact |
 |------|----------------|
 | Product | QtSoundModem (“G8BPQ's port of UZ7HO's Soundmodem”) |
-| HF binary | `/home/kg9ni/HF_QtSoundModem/QtSoundModem64` |
-| Dual launcher | `/home/kg9ni/qtsm_dual/` (HF SignaLink + VHF Digirig) |
+| HF binary | `~/modems/qtsoundmodem/QtSoundModem64` |
+| Dual launcher | `~/modems/qtsm_dual/` (HF SignaLink + VHF Digirig) |
 | Version string in HF binary | **0.0.0.76** |
 | Arch | **x86-64** (will not run on Pi aarch64 as-is) |
 | HF modem | `ModemType1=0` → **AFSK AX.25 300 baud** (`PACKET_300` / “AFSK AX.25 300bd”) |
@@ -30,7 +30,7 @@ Direwolf remains a fine alternate for AX.25 300 on the Pi.
 
 | Item | OptiPlex fact |
 |------|----------------|
-| Binary | `/home/kg9ni/HF_QtTermTCP/QtTermTCP64` |
+| Binary | `~/modems/qttermtcp/QtTermTCP64` |
 | Version string | **0.0.0.81** |
 | Arch | **x86-64** |
 | How it reaches LinBPQ | Host tabs → **`127.0.0.1:8011`** with USER (FBB-style host session) |

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install W5PL-truSDX-Driver non-interactively (ALSA for systemd).
 # Station uses default W5PL tx-rate (no --tx-rate 4808); see docs/cat-bridge-eval.md.
-# Prefers ALSA loopback so systemd kg9ni5-cat-bridge can run headless.
+# Prefers ALSA loopback so systemd station-cat-bridge can run headless.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -77,6 +77,6 @@ echo "Wrote $ROOT/config/cat-bridge.env (ALSA mode)"
 
 echo
 echo "Start: bash $ROOT/scripts/start-cat-bridge.sh"
-echo "Or: sudo systemctl restart kg9ni5-cat-bridge"
+echo "Or: sudo systemctl restart station-cat-bridge"
 echo "Expect: /tmp/trusdx  and ALSA trusdx_tx / trusdx_rx"
 echo "Point QtSoundModem ADEVICE at those ALSA names (or Pulse TRUSDX if not using --alsa)."

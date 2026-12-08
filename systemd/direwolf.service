@@ -1,7 +1,7 @@
 # Optional systemd unit — edit User= and paths before enabling.
 # NOT TESTED on Ernie's Pi.
 [Unit]
-Description=Direwolf soft TNC for KG9NI packet station
+Description=Direwolf soft TNC for packet station
 After=network.target sound.target
 Wants=network.target
 

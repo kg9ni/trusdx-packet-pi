@@ -4,7 +4,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-STATE_DIR="${STATE_DIR:-$HOME/kg9ni5-station-state}"
+STATE_DIR="${STATE_DIR:-$HOME/station-state}"
 DEFAULT_MODEM_FILE="${STATE_DIR}/default-modem"
 
 is_en() {
@@ -30,16 +30,16 @@ echo "active_digi=$(cat "$STATE_DIR/active-digi" 2>/dev/null || echo none)"
 echo "tx_holder=$(cat "$STATE_DIR/tx-holder" 2>/dev/null || echo none)"
 echo "default_modem=$(cat "$DEFAULT_MODEM_FILE" 2>/dev/null || echo none)"
 
-echo "bridge_enabled=$(is_en kg9ni5-cat-bridge.service)"
-echo "bridge_active=$(is_ac kg9ni5-cat-bridge.service)"
-echo "rigctld_enabled=$(is_en kg9ni5-rigctld.service)"
-echo "rigctld_active=$(is_ac kg9ni5-rigctld.service)"
-echo "linbpq_enabled=$(is_en kg9ni5-linbpq.service)"
-echo "linbpq_active=$(is_ac kg9ni5-linbpq.service)"
-echo "modem_unit_enabled=$(is_en kg9ni5-default-modem.service)"
-echo "modem_unit_active=$(is_ac kg9ni5-default-modem.service)"
-echo "admin_enabled=$(is_en kg9ni5-admin.service)"
-echo "admin_active=$(is_ac kg9ni5-admin.service)"
+echo "bridge_enabled=$(is_en station-cat-bridge.service)"
+echo "bridge_active=$(is_ac station-cat-bridge.service)"
+echo "rigctld_enabled=$(is_en station-rigctld.service)"
+echo "rigctld_active=$(is_ac station-rigctld.service)"
+echo "linbpq_enabled=$(is_en station-linbpq.service)"
+echo "linbpq_active=$(is_ac station-linbpq.service)"
+echo "modem_unit_enabled=$(is_en station-default-modem.service)"
+echo "modem_unit_active=$(is_ac station-default-modem.service)"
+echo "admin_enabled=$(is_en station-admin.service)"
+echo "admin_active=$(is_ac station-admin.service)"
 
 if pgrep -f '[l]inbpq' >/dev/null 2>&1; then echo "linbpq_proc=yes"; else echo "linbpq_proc=no"; fi
 if pgrep -f '[X]vfb' >/dev/null 2>&1; then echo "xvfb=yes"; else echo "xvfb=no"; fi

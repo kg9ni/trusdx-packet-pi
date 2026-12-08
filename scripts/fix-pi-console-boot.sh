@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Run ON the Pi (HDMI/keyboard or SSH) after escaping the first-run wizard.
-# Does NOT create a new user — kg9ni already exists.
+# Does NOT create a new user — station already exists.
 #
-#   sudo bash ~/kg9ni-5-rpi-linbpq-station/scripts/fix-pi-console-boot.sh
+#   sudo bash ~/station-5-rpi-linbpq-station/scripts/fix-pi-console-boot.sh
 #
 # Note: the first flashed image may not include this file yet — use the
 # copy-paste block in docs/ernie-next-steps.md / coordinator message instead.
@@ -18,11 +18,11 @@ ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
 update_config=1
 EOF
 chmod 600 /etc/wpa_supplicant/wpa_supplicant.conf
-cat >/etc/NetworkManager/conf.d/90-kg9ni-wifi-country.conf <<EOF
+cat >/etc/NetworkManager/conf.d/90-station-wifi-country.conf <<EOF
 [device]
 wifi.country=${COUNTRY}
 EOF
-cat >/etc/NetworkManager/conf.d/90-kg9ni-wifi-retries.conf <<'EOF'
+cat >/etc/NetworkManager/conf.d/90-station-wifi-retries.conf <<'EOF'
 [main]
 autoconnect-retries-default=0
 EOF
@@ -84,5 +84,5 @@ hostname -I || true
 ip -br addr || true
 echo
 echo "Admin page: http://$(hostname -I | awk '{print $1}'):9090/"
-echo "SSH: ssh kg9ni@$(hostname -I | awk '{print $1}')"
+echo "SSH: ssh station@$(hostname -I | awk '{print $1}')"
 echo "Done. Reboot once if Wi-Fi still down: sudo reboot"

@@ -2,7 +2,7 @@
 # Safe KEY=value loader for config/secrets.env (and similar).
 #
 # Why not plain `source`?
-#   HOTSPOT_SSID=Ernie iPhone 17   → bash runs "iPhone" as a command.
+#   HOTSPOT_SSID=phone hotspot   → bash runs "iPhone" as a command.
 # Always quote values in the file; this loader also tolerates unquoted
 # spaces by assigning everything after the first '=' (no shell eval).
 #

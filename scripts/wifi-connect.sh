@@ -10,8 +10,8 @@ usage() {
   cat <<'EOF'
 Usage: wifi-connect.sh hotspot|home|status
 
-  hotspot  — join HOTSPOT_SSID from secrets (Ernie iPhone 17)
-  home     — join HOME_WIFI_SSID from secrets (NETGEAR84)
+  hotspot  — join HOTSPOT_SSID from secrets (phone hotspot)
+  home     — join HOME_WIFI_SSID from secrets (home wifi)
   status   — show Wi-Fi device state (no secrets)
 EOF
 }

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Install Pi digi seed configs for user kg9ni (WSJT-X / JS8Call / flrig / fldigi).
+# Install Pi digi seed configs for user station (WSJT-X / JS8Call / flrig / fldigi).
 # Does NOT install the application binaries — only prefs.
 # Safe to re-run. Does not touch OptiPlex configs.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SEED="$ROOT/config/digi"
-HOME_DIR="${HOME:-/home/kg9ni}"
+HOME_DIR="${HOME:-/home/station}"
 
 echo "Installing digi seeds from $SEED into $HOME_DIR ..."
 
@@ -44,7 +44,7 @@ patch_fldigi() {
   cp -a "$xml" "$xml.bak-before-digi-seed"
   # shell replacements for known tags
   sed -i \
-    -e 's|<MYCALL>[^<]*</MYCALL>|<MYCALL>KG9NI</MYCALL>|' \
+    -e 's|<MYCALL>[^<]*</MYCALL>|<MYCALL>N0CALL</MYCALL>|' \
     -e 's|<MYLOC>[^<]*</MYLOC>|<MYLOC>EN52jw</MYLOC>|' \
     -e 's|<CLIENT_TO_FLRIG>[^<]*</CLIENT_TO_FLRIG>|<CLIENT_TO_FLRIG>1</CLIENT_TO_FLRIG>|' \
     -e 's|<FLRIG_IP_PORT>[^<]*</FLRIG_IP_PORT>|<FLRIG_IP_PORT>12345</FLRIG_IP_PORT>|' \

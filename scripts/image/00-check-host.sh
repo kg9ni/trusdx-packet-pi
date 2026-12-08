@@ -10,7 +10,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 ok=1
 
-echo "=== KG9NI-5 image host check ==="
+echo "=== Shareable image host check ==="
 echo "package: $ROOT"
 if [[ -r /etc/os-release ]]; then
   # shellcheck disable=SC1091
@@ -88,7 +88,7 @@ if [[ -f "$ROOT/config/secrets.env" ]]; then
     echo "OK  config/secrets.env present and loads cleanly (values not shown; git-ignored)"
   else
     echo "BAD  config/secrets.env present but failed to load or missing required keys"
-    echo "     Quote every value, e.g. HOTSPOT_SSID=\"Ernie iPhone 17\""
+    echo "     Quote every value, e.g. HOTSPOT_SSID=\"phone hotspot\""
     ok=0
   fi
 else

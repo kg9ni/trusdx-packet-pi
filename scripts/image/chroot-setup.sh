@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Shareable image chroot — NO personal callsigns, Wi-Fi, or passwords baked in.
 # Identity comes from first-boot station.conf / web form.
-# Derived from the KG9NI package builder; does not modify that package.
+# Derived from the personal package builder; does not modify that package.
 set -euo pipefail
 
 export DEBIAN_FRONTEND=noninteractive
@@ -76,7 +76,7 @@ chmod 755 "$PKG/config"
 sudo -u station bash -lc '
   set -e
   cd ~/shareable-station
-  mkdir -p ~/linbpq ~/modems ~/station-logs ~/kg9ni5-station-state
+  mkdir -p ~/linbpq ~/modems ~/station-logs ~/station-state
   bash scripts/install-linbpq.sh || true
   # Placeholder bpq until first boot
   cp -f config/templates/bpq32.cfg.template ~/linbpq/bpq32.cfg.template || true
@@ -93,38 +93,36 @@ sudo -u station bash -lc '
 apt-get install -y direwolf || sudo -u station bash -lc 'cd ~/shareable-station && bash scripts/install-direwolf.sh' || true
 sudo -u station bash -lc 'cp -n ~/shareable-station/config/direwolf.conf.example ~/direwolf.conf || true'
 
-# Mercury OK to build (GPL-3). openNMSmodem: defer — unclear licence file.
+# Mercury (GPL-3) + openNMSmodem (MIT — upstream LICENSE.md on main).
 sudo -u station bash -lc '
+  set -e
   cd ~/shareable-station
   bash scripts/install-mercury.sh || echo "mercury build deferred"
-  mkdir -p ~/modems/opennmsmodem
-  echo "Build on demand — see docs/THIRD_PARTY_LICENSES.md" > ~/modems/opennmsmodem/README.txt
+  bash scripts/install-opennmsmodem.sh || echo "opennmsmodem build deferred"
 '
 
 # Units: rewrite User/paths to station home
-for u in kg9ni5-cat-bridge kg9ni5-rigctld kg9ni5-linbpq kg9ni5-default-modem kg9ni5-admin \
+for u in station-cat-bridge station-rigctld station-linbpq station-default-modem station-admin \
          station-firstboot station-config-web; do
   if [[ -f "$PKG/systemd/${u}.service" ]]; then
-    sed -e "s|/home/kg9ni/kg9ni-5-rpi-linbpq-station|$PKG|g" \
-        -e "s|/home/station/shareable-station|$PKG|g" \
-        -e "s|User=kg9ni|User=station|g" \
-        -e "s|/home/kg9ni/kg9ni5-station-state|$STATION_HOME/kg9ni5-station-state|g" \
+    sed -e "s|/home/station/shareable-station|$PKG|g" \
+        -e "s|/home/station/station-state|$STATION_HOME/station-state|g" \
         "$PKG/systemd/${u}.service" >"/etc/systemd/system/${u}.service"
   fi
 done
 
-mkdir -p "$STATION_HOME/kg9ni5-station-state"
-echo qtsoundmodem >"$STATION_HOME/kg9ni5-station-state/default-modem"
-echo packet >"$STATION_HOME/kg9ni5-station-state/operating-mode"
-chown -R station:station "$STATION_HOME/kg9ni5-station-state"
+mkdir -p "$STATION_HOME/station-state"
+echo qtsoundmodem >"$STATION_HOME/station-state/default-modem"
+echo packet >"$STATION_HOME/station-state/operating-mode"
+chown -R station:station "$STATION_HOME/station-state"
 
 systemctl enable station-firstboot.service || true
 systemctl enable station-config-web.service || true
-systemctl enable kg9ni5-cat-bridge.service || true
-systemctl enable kg9ni5-rigctld.service || true
+systemctl enable station-cat-bridge.service || true
+systemctl enable station-rigctld.service || true
 # linbpq/modem: enable but they need generated cfg — first boot restarts them
-systemctl enable kg9ni5-linbpq.service || true
-systemctl enable kg9ni5-default-modem.service || true
+systemctl enable station-linbpq.service || true
+systemctl enable station-default-modem.service || true
 
 # Firewall drafts (first boot can tighten). Include :9091 for web form.
 ufw --force reset || true
@@ -137,7 +135,7 @@ for port in 22 8080 8011 9090 9091 6080; do
 done
 ufw --force enable || true
 
-# Disable interactive first-run wizard (same idea as KG9NI image)
+# Disable interactive first-run wizard (same idea as the personal image)
 systemctl mask userconfig.service 2>/dev/null || true
 for cmdfile in /boot/firmware/cmdline.txt /boot/cmdline.txt; do
   if [[ -f "$cmdfile" ]]; then

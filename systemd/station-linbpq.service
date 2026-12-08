@@ -2,15 +2,15 @@
 # Does NOT start digi GUIs. Prefer After=cat-bridge; modem is optional/separate.
 # NOT TESTED on Ernie's Pi.
 [Unit]
-Description=KG9NI-5 LinBPQ (BBS KG9NI-5 / node KG9NI-6)
-After=network.target kg9ni5-cat-bridge.service
-Wants=kg9ni5-cat-bridge.service
+Description=Packet LinBPQ (BBS Packet / node node)
+After=network.target station-cat-bridge.service
+Wants=station-cat-bridge.service
 
 [Service]
 Type=simple
-User=kg9ni
-WorkingDirectory=/home/kg9ni/linbpq
-ExecStart=/home/kg9ni/linbpq/linbpq
+User=station
+WorkingDirectory=/home/station/linbpq
+ExecStart=/home/station/linbpq/linbpq
 Restart=on-failure
 RestartSec=5
 

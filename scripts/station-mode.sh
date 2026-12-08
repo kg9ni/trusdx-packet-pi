@@ -7,7 +7,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-STATE_DIR="${STATE_DIR:-$HOME/kg9ni5-station-state}"
+STATE_DIR="${STATE_DIR:-$HOME/station-state}"
 LOG_DIR="${LOG_DIR:-$HOME/station-logs}"
 MODE_FILE="${STATE_DIR}/operating-mode"
 HOLDER_FILE="${STATE_DIR}/tx-holder"
@@ -84,8 +84,8 @@ stop_digi_suite() {
 }
 
 stop_linbpq() {
-  if systemctl list-unit-files kg9ni5-linbpq.service >/dev/null 2>&1; then
-    sudo systemctl stop kg9ni5-linbpq.service 2>/dev/null || true
+  if systemctl list-unit-files station-linbpq.service >/dev/null 2>&1; then
+    sudo systemctl stop station-linbpq.service 2>/dev/null || true
   fi
   pkill -f '[.]/linbpq' 2>/dev/null || true
   pkill -f '[/]linbpq$' 2>/dev/null || true
@@ -99,8 +99,8 @@ stop_packet_suite() {
 }
 
 ensure_bridge() {
-  if systemctl list-unit-files kg9ni5-cat-bridge.service >/dev/null 2>&1 \
-     && systemctl is-active kg9ni5-cat-bridge.service >/dev/null 2>&1; then
+  if systemctl list-unit-files station-cat-bridge.service >/dev/null 2>&1 \
+     && systemctl is-active station-cat-bridge.service >/dev/null 2>&1; then
     echo "CAT bridge already active (systemd)."
     return 0
   fi
@@ -108,8 +108,8 @@ ensure_bridge() {
     echo "CAT bridge process already running."
     return 0
   fi
-  if systemctl list-unit-files kg9ni5-cat-bridge.service >/dev/null 2>&1; then
-    sudo systemctl start kg9ni5-cat-bridge.service || true
+  if systemctl list-unit-files station-cat-bridge.service >/dev/null 2>&1; then
+    sudo systemctl start station-cat-bridge.service || true
     sleep 2
     return 0
   fi
@@ -127,8 +127,8 @@ ensure_bridge() {
 bounce_bridge_for_clean_ptt() {
   # Free PTT/audio ownership between modes when possible.
   echo "Recycling CAT bridge so the new mode owns audio/PTT cleanly ..."
-  if systemctl list-unit-files kg9ni5-cat-bridge.service >/dev/null 2>&1; then
-    sudo systemctl restart kg9ni5-cat-bridge.service || true
+  if systemctl list-unit-files station-cat-bridge.service >/dev/null 2>&1; then
+    sudo systemctl restart station-cat-bridge.service || true
     sleep 2
     return 0
   fi
@@ -139,8 +139,8 @@ bounce_bridge_for_clean_ptt() {
 }
 
 start_linbpq() {
-  if systemctl list-unit-files kg9ni5-linbpq.service >/dev/null 2>&1; then
-    sudo systemctl start kg9ni5-linbpq.service || true
+  if systemctl list-unit-files station-linbpq.service >/dev/null 2>&1; then
+    sudo systemctl start station-linbpq.service || true
     sleep 1
     return 0
   fi

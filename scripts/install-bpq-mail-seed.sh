@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Install local-only BPQMail.cfg / linmail.cfg seeds into ~/linbpq (no forwarding).
-# Seeds keep Ernie’s SYSOPCall=KG9NI and H-Route=#SCWI.WI.USA.NOAM.
+# Seeds use templates/placeholders — prefer generate-station-config.py.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST_DIR="${1:-$HOME/linbpq}"

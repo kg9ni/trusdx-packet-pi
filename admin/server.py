@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Thin KG9NI-5 station admin HTTP server for Safari on iPhone hotspot.
+Thin Packet station admin HTTP server for Safari on iPhone hotspot.
 
 - Serves admin/index.html
 - JSON API that shells out to package scripts (select-modem, tx-guard, etc.)
@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ADMIN_DIR = Path(__file__).resolve().parent
 SCRIPTS = ROOT / "scripts"
 SECRETS = Path(os.environ.get("SECRETS_FILE", ROOT / "config" / "secrets.env"))
-STATE_DIR = Path(os.environ.get("STATE_DIR", Path.home() / "kg9ni5-station-state"))
+STATE_DIR = Path(os.environ.get("STATE_DIR", Path.home() / "station-state"))
 HOST = os.environ.get("ADMIN_BIND", "0.0.0.0")
 PORT = int(os.environ.get("ADMIN_PORT", "9090"))
 BPQ_WEB_BASE = os.environ.get("BPQ_WEB_BASE", "http://127.0.0.1:8080")
@@ -100,7 +100,7 @@ class AdminHandler(SimpleHTTPRequestHandler):
 
     def _unauthorized(self) -> None:
         self.send_response(401)
-        self.send_header("WWW-Authenticate", 'Basic realm="KG9NI-5 station admin"')
+        self.send_header("WWW-Authenticate", 'Basic realm="Packet station admin"')
         self.send_header("Content-Type", "text/plain; charset=utf-8")
         self.end_headers()
         self.wfile.write(b"Authentication required\n")
@@ -282,7 +282,7 @@ def main() -> int:
         print("WARNING: BPQ_WEB_USER/PASSWORD empty — server will refuse requests until secrets.env is filled.", file=sys.stderr)
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     httpd = ThreadingHTTPServer((HOST, PORT), AdminHandler)
-    print(f"KG9NI-5 admin listening on http://{HOST}:{PORT}/ (auth = BPQ web user from secrets)")
+    print(f"Packet station admin listening on http://{HOST}:{PORT}/ (auth = BPQ web user from secrets)")
     print(f"package={ROOT}")
     try:
         httpd.serve_forever()

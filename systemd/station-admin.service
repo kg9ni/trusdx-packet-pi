@@ -2,21 +2,21 @@
 # Auth: BPQ_WEB_USER / BPQ_WEB_PASSWORD from secrets.env
 # NOT TESTED on Ernie's Pi. Bind is field/hotspot oriented — firewall OPEN.
 [Unit]
-Description=KG9NI-5 station admin (Safari)
+Description=Packet station admin (Safari)
 After=network.target
 Wants=network-online.target
 
 [Service]
 Type=simple
-User=kg9ni
-WorkingDirectory=/home/kg9ni/kg9ni-5-rpi-linbpq-station/admin
-Environment=SECRETS_FILE=/home/kg9ni/kg9ni-5-rpi-linbpq-station/config/secrets.env
-Environment=STATE_DIR=/home/kg9ni/kg9ni5-station-state
+User=station
+WorkingDirectory=/home/station/shareable-station/admin
+Environment=SECRETS_FILE=/home/station/shareable-station/config/secrets.env
+Environment=STATE_DIR=/home/station/station-state
 Environment=ADMIN_BIND=0.0.0.0
 Environment=ADMIN_PORT=9090
 Environment=BPQ_WEB_BASE=http://127.0.0.1:8080
 Environment=NOVNC_URL=http://127.0.0.1:6080/vnc.html
-ExecStart=/usr/bin/python3 /home/kg9ni/kg9ni-5-rpi-linbpq-station/admin/server.py
+ExecStart=/usr/bin/python3 /home/station/shareable-station/admin/server.py
 Restart=on-failure
 RestartSec=5
 

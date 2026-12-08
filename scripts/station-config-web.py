@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tiny first-boot web form (shareable image). Writes /boot/firmware/station.conf.
 
-Bind: 0.0.0.0:9091 — stop after successful apply. Not used by Ernie’s KG9NI package.
+Bind: 0.0.0.0:9091 — stop after successful apply. Not used by a personal station package.
 """
 from __future__ import annotations
 

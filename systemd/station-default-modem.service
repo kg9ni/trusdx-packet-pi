@@ -1,0 +1,20 @@
+# Optional single default packet modem at boot (direwolf|mercury|opennmsmodem).
+# Enable/disable via scripts/set-autostart.sh modem <id|none> or admin panel.
+# NEVER use this pattern for WSJT-X / fldigi / JS8Call-improved.
+# NOT TESTED on Ernie's Pi.
+[Unit]
+Description=Packet default packet modem (one TX path)
+After=station-cat-bridge.service station-rigctld.service station-linbpq.service
+Wants=station-cat-bridge.service station-rigctld.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=station
+Environment=STATE_DIR=/home/station/station-state
+# Package path — adjust if installed elsewhere on the Pi:
+ExecStart=/home/station/shareable-station/scripts/start-default-modem.sh
+ExecStop=/home/station/shareable-station/scripts/select-modem.sh stop
+
+[Install]
+WantedBy=multi-user.target

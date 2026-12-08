@@ -3,7 +3,7 @@
 # On-demand only — never enable at boot. NOT TESTED on Ernie's Pi 3B+.
 set -euo pipefail
 
-STATE_DIR="${STATE_DIR:-$HOME/kg9ni5-station-state}"
+STATE_DIR="${STATE_DIR:-$HOME/station-state}"
 LOG_DIR="${LOG_DIR:-$HOME/station-logs}"
 DISPLAY_NUM="${DIGI_DISPLAY:-:99}"
 VNC_PORT="${VNC_PORT:-5900}"

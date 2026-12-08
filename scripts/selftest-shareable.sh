@@ -39,5 +39,11 @@ test -f "$OUT/secrets.env"
 echo "== licence doc present =="
 test -f docs/THIRD_PARTY_LICENSES.md
 grep -q 'openNMSmodem' docs/THIRD_PARTY_LICENSES.md
+grep -q 'MIT' docs/THIRD_PARTY_LICENSES.md
+grep -q 'LICENSE.md' docs/THIRD_PARTY_LICENSES.md
+# Must not still say we defer baking for licence uncertainty
+! grep -qi 'Do not ship binary blindly' docs/THIRD_PARTY_LICENSES.md
+grep -q 'install-opennmsmodem.sh' scripts/image/chroot-setup.sh
+grep -q 'LICENSE.md' scripts/install-opennmsmodem.sh
 
 echo "selftest-shareable: OK"

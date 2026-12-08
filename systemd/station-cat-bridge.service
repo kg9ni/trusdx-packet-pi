@@ -1,0 +1,18 @@
+# CAT-audio bridge — W5PL-truSDX-Driver (default tx-rate; --alsa under systemd).
+# Toggle via set-autostart.sh / admin. Pi-proven 2026-12-08.
+[Unit]
+Description=Packet CAT-audio bridge (W5PL nG)
+After=network.target sound.target
+Before=station-rigctld.service station-linbpq.service station-default-modem.service
+
+[Service]
+Type=simple
+User=station
+EnvironmentFile=-/home/station/shareable-station/config/cat-bridge.env
+EnvironmentFile=-/home/station/shareable-station/config/secrets.env
+ExecStart=/home/station/shareable-station/scripts/start-cat-bridge.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

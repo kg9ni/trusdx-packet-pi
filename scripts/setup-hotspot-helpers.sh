@@ -4,7 +4,7 @@
 # NOT TESTED against every iOS Personal Hotspot version.
 set -euo pipefail
 
-NEW_HOSTNAME="${1:-kg9ni5}"
+NEW_HOSTNAME="${1:-packet-pi}"
 
 echo "This will set the Pi hostname to: $NEW_HOSTNAME"
 echo "Safari target becomes: http://${NEW_HOSTNAME}.local:8080"

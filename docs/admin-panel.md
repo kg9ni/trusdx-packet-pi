@@ -1,6 +1,6 @@
 # Thin Safari admin panel
 
-Audience: Ernie on iPhone Safari over Personal Hotspot **Ernie iPhone 17** (or home Wi‑Fi **NETGEAR84**). Local/hotspot only — no public expose.
+Audience: operator on phone/laptop Safari over local Wi‑Fi or hotspot. Keep admin on LAN only — no public expose.
 
 ## What it does
 
@@ -19,7 +19,7 @@ Audience: Ernie on iPhone Safari over Personal Hotspot **Ernie iPhone 17** (or h
 | Component | Boot? |
 |-----------|-------|
 | CAT bridge, LinBPQ, one default modem | Allowed (toggles in panel) |
-| Admin panel itself (`kg9ni5-admin`) | Allowed (operator UI only — does not start digi) |
+| Admin panel itself (`station-admin`) | Allowed (operator UI only — does not start digi) |
 | WSJT-X / fldigi / JS8Call-improved / flrig / QtTermTCP | **Never** |
 
 ## Run
@@ -31,7 +31,7 @@ scripts/install-admin.sh
 # or foreground: python3 admin/server.py
 ```
 
-Auth: HTTP Basic using the **same** LinBPQ web credentials from `secrets.env` (default choice; change later if Ernie wants a separate admin password).
+Auth: HTTP Basic using the **same** LinBPQ web credentials from `secrets.env` (default choice; change later if you want a separate admin password).
 
 ## Files
 
@@ -43,7 +43,7 @@ Auth: HTTP Basic using the **same** LinBPQ web credentials from `secrets.env` (d
 | `scripts/start-novnc.sh` | Xvfb/x11vnc/websockify |
 | `scripts/tx-guard.sh` | Digi start/stop + interlock |
 | `scripts/set-autostart.sh` | Boot toggles |
-| `systemd/kg9ni5-admin.service` | Optional autostart of admin only |
+| `systemd/station-admin.service` | Optional autostart of admin only |
 
 ## API (all require Basic auth)
 

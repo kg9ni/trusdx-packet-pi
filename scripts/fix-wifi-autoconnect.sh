@@ -16,7 +16,7 @@ fi
 
 echo "Writing global NetworkManager retry default (forever) ..."
 sudo mkdir -p /etc/NetworkManager/conf.d
-sudo tee /etc/NetworkManager/conf.d/90-kg9ni-wifi-retries.conf >/dev/null <<'EOF'
+sudo tee /etc/NetworkManager/conf.d/90-station-wifi-retries.conf >/dev/null <<'EOF'
 # Keep trying Wi-Fi forever when APs are missing at boot (e.g. iPhone hotspot later).
 [main]
 autoconnect-retries-default=0
@@ -47,6 +47,6 @@ echo "Done."
 echo "Plain language for Ernie:"
 echo "  • If the iPhone hotspot was off when the Pi booted, the Pi keeps trying"
 echo "    and should join when you turn the hotspot on — no power-cycle."
-echo "  • If the Pi is already on home Wi-Fi (NETGEAR84), it stays there until"
+echo "  • If the Pi is already on home Wi-Fi (home wifi), it stays there until"
 echo "    that link drops; it will not jump to the hotspot just because it appears."
 echo "Check: nmcli -f NAME,AUTOCONNECT,AUTOCONNECT-PRIORITY connection show"

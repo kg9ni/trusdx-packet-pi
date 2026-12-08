@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Select exactly one radio modem for the KG9NI-5 station.
+# Select exactly one radio modem for the packet station.
 # Hard guard: flock on radio.lock + stop digi apps + stop all known modems before start.
 # Modems: direwolf | qtsoundmodem | mercury | opennmsmodem
 # Digi GUIs (WSJT-X/fldigi/JS8Call) / QtTermTCP are never started here — use tx-guard / admin.
@@ -7,7 +7,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-STATE_DIR="${STATE_DIR:-$HOME/kg9ni5-station-state}"
+STATE_DIR="${STATE_DIR:-$HOME/station-state}"
 LOG_DIR="${LOG_DIR:-$HOME/station-logs}"
 LOCK_FILE="${STATE_DIR}/radio.lock"
 HOLDER_FILE="${STATE_DIR}/tx-holder"

@@ -1,12 +1,3 @@
-# Values install-digi-configs.sh writes into ~/.fldigi/fldigi_def.xml
-MYCALL=KG9NI
-MYLOC=EN52jw
-MYQTH=
-CLIENT_TO_FLRIG=1
-FLRIG_IP_PORT=12345
-PORTINDEVICE=trusdx_rx
-PORTOUTDEVICE=trusdx_tx
-ALERTDEVICE=trusdx_tx
-AUDIOIO=1
-CHKUSEHAMLIBIS=0
-CHKUSEXMLRPCIS=0
+# Applied by install-digi-configs.sh — placeholders filled at first boot / operator edit
+MYCALL=__SYSOP_CALL__
+MYLOC=__LOCATOR__

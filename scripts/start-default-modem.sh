@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Used by kg9ni5-default-modem.service at boot.
-# Reads ~/kg9ni5-station-state/default-modem (direwolf|mercury|opennmsmodem|none).
+# Used by station-default-modem.service at boot.
+# Reads ~/station-state/default-modem (direwolf|mercury|opennmsmodem|none).
 # Refuses to start if a digi app holds TX.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-STATE_DIR="${STATE_DIR:-$HOME/kg9ni5-station-state}"
+STATE_DIR="${STATE_DIR:-$HOME/station-state}"
 DEFAULT_MODEM_FILE="${STATE_DIR}/default-modem"
 TX_GUARD="${ROOT}/scripts/tx-guard.sh"
 SELECT="${ROOT}/scripts/select-modem.sh"

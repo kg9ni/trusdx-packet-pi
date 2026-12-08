@@ -4,7 +4,7 @@
 # NOT TESTED on Ernie's Pi.
 set -euo pipefail
 
-STATE_DIR="${STATE_DIR:-$HOME/kg9ni5-station-state}"
+STATE_DIR="${STATE_DIR:-$HOME/station-state}"
 DEFAULT_MODEM_FILE="${STATE_DIR}/default-modem"
 mkdir -p "$STATE_DIR"
 
@@ -23,10 +23,10 @@ EOF
 
 unit_for() {
   case "$1" in
-    bridge)  echo kg9ni5-cat-bridge.service ;;
-    rigctld) echo kg9ni5-rigctld.service ;;
-    linbpq)  echo kg9ni5-linbpq.service ;;
-    modem)   echo kg9ni5-default-modem.service ;;
+    bridge)  echo station-cat-bridge.service ;;
+    rigctld) echo station-rigctld.service ;;
+    linbpq)  echo station-linbpq.service ;;
+    modem)   echo station-default-modem.service ;;
     *) return 1 ;;
   esac
 }
@@ -35,7 +35,7 @@ cmd="${1:-}"
 case "$cmd" in
   ""|-h|--help) usage; exit 0 ;;
   status)
-    for u in kg9ni5-cat-bridge kg9ni5-rigctld kg9ni5-linbpq kg9ni5-default-modem; do
+    for u in station-cat-bridge station-rigctld station-linbpq station-default-modem; do
       if systemctl list-unit-files "${u}.service" >/dev/null 2>&1; then
         en="$(systemctl is-enabled "${u}.service" 2>/dev/null || echo missing)"
         ac="$(systemctl is-active "${u}.service" 2>/dev/null || echo unknown)"
@@ -62,13 +62,13 @@ case "$cmd" in
     case "$mid" in
       direwolf|qtsoundmodem|mercury|opennmsmodem)
         echo "$mid" >"$DEFAULT_MODEM_FILE"
-        sudo systemctl enable kg9ni5-default-modem.service
-        echo "default modem=$mid; kg9ni5-default-modem enabled"
+        sudo systemctl enable station-default-modem.service
+        echo "default modem=$mid; station-default-modem enabled"
         ;;
       none)
         echo none >"$DEFAULT_MODEM_FILE"
-        sudo systemctl disable kg9ni5-default-modem.service 2>/dev/null || true
-        echo "default modem=none; kg9ni5-default-modem disabled"
+        sudo systemctl disable station-default-modem.service 2>/dev/null || true
+        echo "default modem=none; station-default-modem disabled"
         ;;
       *) usage; exit 1 ;;
     esac

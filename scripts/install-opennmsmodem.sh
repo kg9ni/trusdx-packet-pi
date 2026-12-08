@@ -24,6 +24,17 @@ cmake --build build -j"$(nproc 2>/dev/null || echo 1)"
 cmake --install build || cp -a build/opennmsmodem "$PREFIX/" 2>/dev/null || \
   find build -name opennmsmodem -type f -executable -exec cp -a {} "$PREFIX/" \;
 
+# MIT notice must ship with redistributed binaries (upstream file is LICENSE.md).
+mkdir -p "$PREFIX"
+if [[ -f "$SRC/LICENSE.md" ]]; then
+  cp -f "$SRC/LICENSE.md" "$PREFIX/LICENSE.md"
+elif [[ -f "$SRC/LICENSE" ]]; then
+  cp -f "$SRC/LICENSE" "$PREFIX/LICENSE.md"
+else
+  echo "WARNING: upstream LICENSE.md missing after clone — see docs/THIRD_PARTY_LICENSES.md"
+fi
+
 echo "Binary under $PREFIX — set OPENNMSMODEM_BIN in config/modems/opennmsmodem.env"
+echo "MIT licence copy: $PREFIX/LICENSE.md"
 echo "Example args already include: --retries 20 --registered"
 echo "Confirm: $PREFIX/opennmsmodem --help | grep -i registered"

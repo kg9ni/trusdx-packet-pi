@@ -2,7 +2,7 @@
 
 Ernie’s headless Pi 3B+ (1 GB) runs **exactly one** of these modems at a time, all feeding **one LinBPQ**. Desk research only — **not tested** on his Pi or (tr)uSDX nG 0.256.
 
-Constraint: consume upstream as software only; no edits/PRs. Do not touch closed local workstreams (`xara`, `bpq-portal`, `modem73*`, `kg9ni-switch`, Data2G trees).
+Constraint: consume upstream as software only; no edits/PRs. 
 
 **Removed from this station (Ernie 2026-12-08):** Data2G, xara.
 
@@ -47,7 +47,7 @@ Upstream README (mirrored docs):
 
 **OPEN:** confirm Ernie’s Pi build uses `-DOPENNMSMODEM_REGISTERED=ON` so `--registered` works. Do not invent a workaround.
 
-This package’s example args: `--call KG9NI-6 --hf 2300 --retries 20 --registered` plus LinBPQ `RETRIES=20`.
+This package’s example args: --call <NODE_CALL> --hf 2300 --retries 20 --registered` plus LinBPQ `RETRIES=20`.
 
 ---
 

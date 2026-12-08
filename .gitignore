@@ -11,6 +11,7 @@ config/cat-bridge.env
 *.log
 station-logs/
 config/bpq32.cfg.local
+station-state/
 kg9ni5-station-state/
 __pycache__/
 *.pyc

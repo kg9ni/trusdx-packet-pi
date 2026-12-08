@@ -1,7 +1,7 @@
 # Optional systemd unit — edit User= and paths before enabling.
 # Starts after Direwolf. NOT TESTED on Ernie's Pi.
 [Unit]
-Description=LinBPQ node/BBS for KG9NI-5 / KG9NI-6
+Description=LinBPQ node/BBS for portable BBS/node
 After=network.target direwolf.service
 Requires=direwolf.service
 

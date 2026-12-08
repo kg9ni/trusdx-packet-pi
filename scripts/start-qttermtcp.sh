@@ -6,7 +6,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-STATE_DIR="${STATE_DIR:-$HOME/kg9ni5-station-state}"
+STATE_DIR="${STATE_DIR:-$HOME/station-state}"
 LOG_DIR="${LOG_DIR:-$HOME/station-logs}"
 DIR="${QTTERMTCP_DIR:-$HOME/modems/qttermtcp}"
 BIN="${QTTERMTCP_BIN:-$DIR/piQtTermTCP64}"
@@ -35,8 +35,8 @@ INI="$DIR/QtTermTCP.ini"
 if [[ ! -f "$INI" ]]; then
   cat >"$INI" <<'EOF'
 [General]
-MYCALL=KG9NI
-HostParams0=127.0.0.1|8011|kg9ni|||\r|KG9NI-6 Node
+MYCALL=N0CALL
+HostParams0=127.0.0.1|8011|station|||\r|Node
 AutoConnect=0 0 0 0 0 0 0 0 0 0
 KISSEnable=0
 AGWEnable=0

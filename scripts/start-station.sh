@@ -12,7 +12,7 @@ set -euo pipefail
 
 LINBPQ_DIR="${LINBPQ_DIR:-$HOME/linbpq}"
 LOG_DIR="${LOG_DIR:-$HOME/station-logs}"
-STATE_DIR="${STATE_DIR:-$HOME/kg9ni5-station-state}"
+STATE_DIR="${STATE_DIR:-$HOME/station-state}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 START_DEFAULT_MODEM="${START_DEFAULT_MODEM:-1}"
 
@@ -52,7 +52,7 @@ trap cleanup EXIT INT TERM
 
 if [[ -z "${CAT_BRIDGE_CMD:-}" ]]; then
   echo "CAT_BRIDGE_CMD is not set."
-  echo "Set it to your nG-capable bridge command, or use systemd kg9ni5-cat-bridge.service."
+  echo "Set it to your nG-capable bridge command, or use systemd station-cat-bridge.service."
   echo "See docs/cat-bridge-eval.md and docs/research-notes.md §4."
   exit 1
 fi

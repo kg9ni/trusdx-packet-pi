@@ -44,7 +44,7 @@ cleanup() {
   # Detach any loop still bound to leftover custom imgs in WORK
   if [[ -d "$WORK" ]]; then
     local img dev
-    for img in "$WORK"/shareable-pi3b-lite-*.img "$WORK"/kg9ni5-pi3b-lite-*.img; do
+    for img in "$WORK"/shareable-pi3b-lite-*.img "$WORK"/station-pi3b-lite-*.img; do
       [[ -e "$img" ]] || continue
       while read -r dev; do
         [[ -n "$dev" ]] || continue
@@ -61,7 +61,7 @@ cleanup_stale_before_start() {
   LOOP=""
   cleanup
   # Leftover custom imgs (base img/xz kept for reuse)
-  rm -f "$WORK"/kg9ni5-pi3b-lite-*.img "$WORK"/shareable-pi3b-lite-*.img
+  rm -f "$WORK"/station-pi3b-lite-*.img "$WORK"/shareable-pi3b-lite-*.img
   rm -rf "$WORK/station-src"
   # Orphan mount dir is fine to keep
   sudo mkdir -p "$WORK/mnt" 2>/dev/null || mkdir -p "$WORK/mnt"
@@ -143,7 +143,7 @@ resolve_parts() {
     return 0
   fi
   # Some kernels need kpartx device-mapper nodes
-  sudo kpartx -av "$LOOP" >/tmp/kg9ni5-kpartx.out 2>&1 || sudo kpartx -av "$CUSTOM_IMG" >/tmp/kg9ni5-kpartx.out 2>&1 || true
+  sudo kpartx -av "$LOOP" >/tmp/station-kpartx.out 2>&1 || sudo kpartx -av "$CUSTOM_IMG" >/tmp/station-kpartx.out 2>&1 || true
   sleep 1
   local base
   base="$(basename "$LOOP")"
@@ -166,7 +166,7 @@ resolve_parts() {
 if ! resolve_parts; then
   echo "ERROR: could not find partition devices for $LOOP"
   ls -l "${LOOP}"* 2>/dev/null || true
-  cat /tmp/kg9ni5-kpartx.out 2>/dev/null || true
+  cat /tmp/station-kpartx.out 2>/dev/null || true
   exit 1
 fi
 echo "BOOTPART=$BOOTPART ROOTPART=$ROOTPART"
@@ -241,10 +241,10 @@ install_qemu_into_chroot
 # Smoke-test aarch64 chroot before the long setup
 echo "Testing aarch64 chroot ..."
 sudo chroot "$MNT" /bin/true
-sudo chroot "$MNT" /bin/bash -c 'uname -m' | tee /tmp/kg9ni5-chroot-uname.txt
-grep -Eq 'aarch64|arm64' /tmp/kg9ni5-chroot-uname.txt || {
+sudo chroot "$MNT" /bin/bash -c 'uname -m' | tee /tmp/station-chroot-uname.txt
+grep -Eq 'aarch64|arm64' /tmp/station-chroot-uname.txt || {
   echo "ERROR: chroot uname is not aarch64 — binfmt/qemu not working"
-  cat /tmp/kg9ni5-chroot-uname.txt
+  cat /tmp/station-chroot-uname.txt
   exit 1
 }
 

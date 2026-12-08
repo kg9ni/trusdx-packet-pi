@@ -1,4 +1,4 @@
-# Example Direwolf config — KG9NI-5 / KG9NI-6 with (tr)uSDX CAT stream
+# Example Direwolf config — portable node with (tr)uSDX CAT stream
 # NOT TESTED on Ernie's Pi or radio.
 #
 # Radio path: USB CAT stream → CAT-audio bridge → this file → LinBPQ KISS :8001
@@ -13,7 +13,7 @@ ADEVICE plughw:Loopback,0,0
 
 ACHANNELS 1
 
-MYCALL KG9NI-6
+MYCALL N0CALL-6
 
 # ---------------------------------------------------------------------------
 # Modem — stock HF recommendation (Ernie has not chosen yet; still an OPEN Q)
@@ -24,7 +24,7 @@ MYCALL KG9NI-6
 #   - Direwolf User Guide: below ~28 MHz use MODEM 300 (AFSK; default tones
 #     1600/1800 Hz); mistuning helpers like 7@30 /4 are optional and use more CPU.
 #
-# Uncertain for KG9NI-5: whether neighbors use different HF tone pairs, whether
+# Note: whether neighbors use different HF tone pairs, whether
 # Pi 3B+ + CAT-stream 8-bit audio wants the multi-demodulator form, and the
 # exact dial frequency/USB-LSB per band. Confirm with Ernie before locking in.
 # ---------------------------------------------------------------------------

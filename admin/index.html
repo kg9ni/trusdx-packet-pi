@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>KG9NI-5 station</title>
+  <title>Packet station</title>
   <style>
     :root {
       --bg: #0f1a14;
@@ -77,7 +77,7 @@
   </style>
 </head>
 <body>
-  <h1>KG9NI-5 station</h1>
+  <h1>Packet station</h1>
   <p class="sub">iPhone admin · one mode at a time <span id="busyflag">· working…</span></p>
 
   <section>
@@ -206,7 +206,7 @@
           ...opts,
         });
         if (r.status === 401) {
-          log("Login required — use LinBPQ web username/password (kg9ni).");
+          log("Login required — use LinBPQ web username/password (sysop).");
           throw new Error("unauthorized");
         }
         const j = await r.json();

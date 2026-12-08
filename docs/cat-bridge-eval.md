@@ -4,7 +4,7 @@
 
 ## Pi-proven launch (2026-12-08)
 
-On KG9NI-5, end-to-end TX worked with:
+On the reference Pi station, end-to-end TX worked with:
 
 ```bash
 # After install into ~/modems/w5pl-trusdx/linux
@@ -14,14 +14,14 @@ On KG9NI-5, end-to-end TX worked with:
 | Setting | Detail |
 |---------|--------|
 | TX rate | **Default** W5PL rate (~10473). Do **not** pass `--tx-rate 4808` — lower rates sounded garbled on air. |
-| VOX | Radio **VOX must stay OFF**. Keying is CAT via **rigctld** (`kg9ni5-rigctld.service`). |
+| VOX | Radio **VOX must stay OFF**. Keying is CAT via **rigctld** (`station-rigctld.service`). |
 | Flags | No `--vox`, no `-v`. Do not prefix `CAT_BRIDGE_CMD` with env vars (`start-cat-bridge.sh` uses the first word as the script path). |
 | Audio | ALSA loopback: **`trusdx_tx`** / **`trusdx_rx`** under systemd |
 | CAT serial | **`/tmp/trusdx`** → hamlib `rigctld -m 2028 -r /tmp/trusdx -t 4532` |
 
 QtSoundModem: `PTT=HAMLIB`, `HamLibHost=127.0.0.1`, `HamLibPort=4532`, `SndRXDeviceName=trusdx_rx`, `SndTXDeviceName=trusdx_tx`.
 
-See `scripts/install-cat-bridge.sh`, `config/cat-bridge.env.example`, `systemd/kg9ni5-rigctld.service`.
+See `scripts/install-cat-bridge.sh`, `config/cat-bridge.env.example`, `systemd/station-rigctld.service`.
 
 ## Earlier nG note (superseded on this station)
 
